@@ -1,0 +1,13 @@
+{
+  "title": "Code and data for: Geographic Access to Hospital Care and Maternal and Newborn Health in Kyrgyzstan: An Open-Data Analysis with Equity-Aware Facility Location",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Kiyalbek kyzy, Jasmina", "affiliation": "Ala-Too International University"},
+    {"name": "Amatova, Nazima", "affiliation": "Ala-Too International University"},
+    {"name": "Abdukaarova, Aiganysh", "affiliation": "Ala-Too International University"},
+    {"name": "Madaminova, Risolat", "affiliation": "Ala-Too International University"},
+    {"name": "Gaso, Mekia Shigute", "affiliation": "Ala-Too International University"}
+  ],
+  "keywords": ["maternal health", "newborn health", "Kyrgyzstan", "geographic accessibility", "facility location", "CVaR"]
+}

@@ -1,0 +1,985 @@
+%  LaTeX support: latex@mdpi.com
+\documentclass[ijerph,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\usepackage{newunicodechar}
+% hide the MDPI logo in the header
+\makeatletter
+\let\origincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{\in@{logo-mdpi}{#2}\ifin@\else\origincludegraphics[#1]{#2}\fi}
+\makeatother
+\usepackage{adjustbox}
+\newunicodechar{°}{\ensuremath{^\circ}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+
+\Title{Geographic Access to Hospital Care and Maternal and Newborn Health in Kyrgyzstan: An Open-Data Analysis with Equity-Aware Facility Location}
+
+
+\Author{Kiyalbek kyzy Jasmina $^{1}$, Nazima Amatova $^{1}$, Aiganysh Abdukaarova $^{1}$, Risolat Madaminova $^{1}$ and Mekia Shigute Gaso $^{1,}$*}
+
+\AuthorNames{Kiyalbek kyzy Jasmina, Nazima Amatova, Aiganysh Abdukaarova, Risolat Madaminova and Mekia Shigute Gaso}
+
+\address{%
+$^{1}$ \quad Computer Science Department, Faculty of Engineering and Informatics, Ala-Too International University, Bishkek 720048, Kyrgyzstan; jasmina.kiyalbekkyzy@alatoo.edu.kg (K.k.J.); nazima.amatova@alatoo.edu.kg (N.A.); aiganysh.abdukaarova@alatoo.edu.kg (A.A.); risolatkhon.madaminova@alatoo.edu.kg (R.M.); gaso.mekiashigute@alatoo.edu.kg (M.S.G.)}
+
+\corres{Correspondence: gaso.mekiashigute@alatoo.edu.kg}
+
+\abstract{Kyrgyzstan reports almost universal facility births, yet its neonatal mortality rate (10.8 per 1000 live births in 2024) is 2.8 times Kazakhstan's and its modelled maternal mortality ratio is the highest in Central Asia. Using open data kept separate by level, we tested whether the gap reflects too few facilities, distance to care or health-system resources, and built an equity-aware (CVaR) location model. Across seven oblasts, registered maternal mortality 2021–2024 was not significantly associated with hospital density or with straight-line distance ($\rho$ = 0.64) or road travel time ($\rho$ = 0.21) to hospital care; a strong association appeared only when hospitals across the border were counted. A road model on OpenStreetMap roads, calibrated against OSRM routing (test error 5 min), gave a births-weighted mean travel time of 22.4 min, longest in Batken (36 min); in a winter scenario, births more than two hours away rose from about 420 to 4400 a year. Five Equity-CVaR sites cut the mean time of the worst-off 10\% of births from 68.4 to 56.0 min, almost the same tail as maximal covering (56.2 min) at a lower mean. In winter the CVaR sites left 1359 births beyond two hours, against 3642 for maximal covering.}
+
+\keyword{maternal and newborn health; Kyrgyzstan; geographic accessibility; travel time; facility location; conditional value-at-risk; health equity; OpenStreetMap; WorldPop}
+
+\AtBeginDocument{\hypersetup{hidelinks}}
+
+\begin{document}
+
+\section{Introduction}\label{sec:intro}
+
+Maternal and newborn deaths concentrate where women cannot reach timely, competent care. Central Asia shows a paradox: coverage indicators look almost complete, yet outcomes differ widely between countries that started from similar levels. In Kyrgyzstan 100\% of births took place in facilities in 2020 and 99.8\% were attended by skilled staff in 2023, but neonatal mortality has fallen more slowly than in Kazakhstan and Uzbekistan \cite{kamali2021}. Registered maternal mortality in 2021–2024 ranged from about 18 per 100,000 births in Chui (with Bishkek) to about 59 in Talas, and many women in the mountain districts live far from the nearest hospital.
+
+Policy debate often proposes more maternity units. Other explanations imply different investments: geographic access, quality of care inside facilities, staffing and financing, or social determinants. We test four hypotheses, which are used throughout the paper (Tables~\ref{tab:design} and \ref{tab:synthesis}). The first, H1 (facility numbers), holds that outcomes are worse where there are fewer hospitals per woman of reproductive age. The second, H2 (geographic access), holds that outcomes are worse where women live farther from hospital care. The third, H3 (quality of care), holds that avoidable deaths arise inside facilities that women already reach; this study does not measure quality and relies on published evaluations for H3. The fourth, H4 (health-system resources), holds that staffing and health spending, rather than buildings, explain differences between countries.
+
+Testing them needs indicators kept at the level where they are measured. National WHO estimates do not describe districts, and district data on maternal outcomes do not exist. The paper therefore asks three questions. (Q1) How unequal are outcomes, coverage and resources in Kyrgyzstan compared with its neighbours, and inside the country? (Q2) Is oblast maternal mortality associated with hospital density (H1) or with distance and travel time to hospital care (H2), and how sensitive is the answer to the facility definition? (Q3) How long do births in Kyrgyzstan travel to the district birth facility in summer and in winter, and where would added units shorten the longest journeys?
+
+\textbf{Gap.} Published work on Kyrgyzstan describes causes of death, coverage and hospital quality. Facility locations have been compiled \cite{isabekova2025} and hospital travel time has been mapped globally \cite{emilsson2026}, but no study has related access to maternal outcomes in Kyrgyzstan or placed maternity units for the worst-off births (Section~\ref{sec:gap}). Location studies of maternal care elsewhere optimise average access or coverage.
+
+\textbf{Contributions.} (1) The first equity-aware (CVaR) location model for maternity care in Central Asia. It is compared with p-median, maximal covering, greedy and random siting, with ablations, solver status, travel-speed uncertainty and a winter scenario. (2) A level-separated test of competing explanations (facility numbers, distance, quality, resources) that reports the negative findings as well as the positive ones. (3) A road travel-time model built on OpenStreetMap main roads, validated against OSRM routing and checked against the official list of contracted providers. (4) As the means to these, an open and documented integration of country, oblast and district data with a data-quality audit and cleaned hospital sites. A country-level prediction benchmark is reported only in the Supplementary Materials.
+
+Section~\ref{sec:related} reviews previous work; Section~\ref{sec:methods} describes data and methods; Section~\ref{sec:results} presents results; Section~\ref{sec:discussion} discusses them with the limitations; Section~\ref{sec:conclusions} concludes.
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Maternal and newborn health in Kyrgyzstan}\label{sec:rw-kgz}
+
+A Countdown country case study used the national birth registry, DHS/MICS surveys and LiST modelling \cite{kamali2021}. Newborn mortality fell by 46\% over two decades while maternal mortality fell by 7\%; prematurity and asphyxia were the leading neonatal causes; coverage of essential interventions was high with small socioeconomic gaps; and the authors recommended quality of care in regionalised perinatal facilities and a linked mother–newborn registry. A three-year WHO quality-improvement project was evaluated in nine intervention and nine control hospitals with medical records from 2019 and 2021 (before the project) and 2023 (after it): planned caesarean sections before 39 weeks fell from 44.8\% (2021) to 28.3\% (2023) in intervention hospitals, while unnecessary antibiotic use persisted \cite{zholdosheva2026}. A standards-based assessment of a two-year quality-improvement project in nine maternity hospitals in Kyrgyzstan and ten in Tajikistan found suboptimal neonatal care at baseline and improvements by the end of the project, with critical gaps remaining in both countries \cite{lomauri2025}. The health system has closed and merged hospitals since 1997 \cite{moldoisaeva2022,rechel2024}. Globally, poor-quality care now causes more avoidable deaths than non-use of services \cite{kruk2018}. Table~\ref{tab:kgzlit} summarises these sources and what they imply for the hypotheses.
+
+\begin{table}[H]
+\caption{Published work on maternal and newborn health in Kyrgyzstan and what it implies for the hypotheses of this study.\label{tab:kgzlit}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.08cm}>{\raggedright\arraybackslash}p{3.84cm}>{\raggedright\arraybackslash}p{5.09cm}>{\raggedright\arraybackslash}p{4.04cm}@{}}
+\toprule
+\textbf{Source} & \textbf{What was done} & \textbf{Key finding} & \textbf{Meaning for this study} \\
+\midrule
+Kamali et al. \cite{kamali2021} & Countdown case study: national birth registry, DHS/MICS, LiST modelling & Over two decades newborn mortality fell by 46\% and maternal mortality by 7\%; prematurity and asphyxia lead neonatal causes; coverage high with small wealth and residence gaps; 39\% of neonatal deaths preventable by 2030 with scale-up & Coverage is already high; points to quality and care of small and sick newborns (H3) more than to facility numbers (H1) \\
+Zholdosheva et al. \cite{zholdosheva2026} & Record review of a three-year WHO quality-improvement project: records from 2019, 2021 and 2023 in 9 intervention and 9 control hospitals & Planned caesarean before 39 weeks fell from 44.8\% (2021) to 28.3\% (2023) in intervention hospitals; unnecessary antibiotic use persisted & Quality gaps inside facilities (H3) \\
+Lomauri et al. \cite{lomauri2025} & Standards-based assessment before and after a two-year quality-improvement project in 9 maternity hospitals in Kyrgyzstan and 10 in Tajikistan (the Kyrgyz subset is used here) & Neonatal care suboptimal at baseline; improvements, with critical gaps remaining & Supports H3 \\
+Moldoisaeva et al. \cite{moldoisaeva2022}; Rechel et al. \cite{rechel2024} & Health system reviews & Hospitals closed and beds reduced since 1997; programme 2019–2030 to restructure hospitals & Context for H1: the hospital network was consolidated on purpose \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Distance, level of care and accessibility modelling}\label{sec:rw-access}
+
+The three-delays framework places travel to a facility at the centre of maternal survival \cite{thaddeus1994}, and physical access is a consistent determinant of facility delivery \cite{gabrysch2009}. In a multi-country study, greater distance to a health facility was associated with higher child mortality \cite{karra2017}. Among 751,926 term births in the Netherlands, travel time above 20 minutes was associated with higher perinatal mortality \cite{ravelli2011}, and very preterm infants born outside level-III units had higher mortality \cite{lasswell2010}. Global friction surfaces \cite{weiss2020} and raster studies of emergency hospital care \cite{ouma2018} established travel-time thresholds. Comparisons of AccessMod with commercial routing show that the models diverge above about 45 minutes, so sensitivity analysis is needed \cite{macharia2024}; in 15 Nigerian cities, closer-to-reality travel times to functional emergency obstetric care showed that facility function matters as much as location \cite{bankethomas2024}; and travel time to emergency obstetric care in a large city changes with traffic and time of day \cite{bankethomas2021}. Network-design studies of emergency obstetric care combine coverage with expert priorities \cite{sy2024}. These studies come from South Asia and sub-Saharan Africa. For Kyrgyzstan, the names and locations of the providers contracted by the Mandatory Health Insurance Fund (MHIF) and of the facilities counted by the National Statistical Committee were compiled as an open dataset \cite{isabekova2025}, and a global study routed drive times on OpenStreetMap roads to every mapped hospital, including those in Kyrgyzstan \cite{emilsson2026}. Neither relates access to maternal outcomes or optimises locations.
+
+\subsection{Validation of geospatial prediction}\label{sec:rw-ml}
+
+The country-level prediction benchmark in the Supplementary Materials follows work showing that random cross-validation overstates accuracy for spatially and temporally structured data \cite{roberts2017,ploton2020,rolf2023,meyer2018,wang2023} and that spatial-lag features built from held-out outcomes leak information \cite{kaufman2012}; it uses random forests \cite{breiman2001}, gradient boosting \cite{chen2016} and SHAP values \cite{lundberg2017,li2022}. Local indicators of spatial association \cite{anselin1995} are used for district access.
+
+\subsection{Facility location and equity}\label{sec:rw-loc}
+
+The p-median problem minimises average distance \cite{hakimi1964} and the maximal covering location problem (MCLP) maximises demand within a threshold \cite{church1974}. Equity measures in location models were reviewed by Marsh and Schilling \cite{marsh1994}, and conditional value-at-risk (CVaR) can be written as a linear program \cite{rockafellar2000}. We found no study that placed maternity care in Central Asia with an explicit objective for the worst-off births under uncertain travel speeds. Table~\ref{tab:methlit} compares the closest methodological work.
+
+\begin{table}[H]
+\caption{Closest methodological literature: problem, spatial unit and validation, what this paper takes, and the remaining gap.\label{tab:methlit}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38cm}>{\raggedright\arraybackslash}p{3.39cm}>{\raggedright\arraybackslash}p{3.67cm}>{\raggedright\arraybackslash}p{1.69cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Work} & \textbf{Problem or method} & \textbf{Unit} & \textbf{What we take} & \textbf{Gap} \\
+\midrule
+1 & Hakimi \cite{hakimi1964} & p-median & network nodes & baseline objective & efficiency only, no equity \\
+2 & Church and ReVelle \cite{church1974} & maximal covering location (MCLP) & points & 60-min coverage baseline & ignores people beyond the threshold \\
+3 & Marsh and Schilling \cite{marsh1994} & equity measures in location & -- & Gini and tail metrics & no maternal-health application \\
+4 & Rockafellar and Uryasev \cite{rockafellar2000} & CVaR linearisation & -- & MILP form of the tail term & not a location study \\
+5 & Weiss et al. \cite{weiss2020} & global friction-surface travel time & 1 km raster & travel-time framing & no optimisation, no facility type \\
+6 & Ouma et al. \cite{ouma2018} & access to emergency hospital care, sub-Saharan Africa & raster & 2-hour coverage threshold & Africa only \\
+7 & Macharia et al. \cite{macharia2024} & AccessMod vs Google travel time to emergency obstetric care & raster, ward & models diverge above about 45 min, so validation is needed & Nigeria \\
+8 & Banke-Thomas et al. \cite{bankethomas2024} & closer-to-reality (Google Maps) travel time to functional emergency obstetric care & 15 Nigerian cities & facility function matters, not only location & urban only \\
+9 & Sy et al. \cite{sy2024} & obstetric network optimisation with expert priorities & sub-national, Benin & policy-anchored design & no equity objective \\
+10 & Isabekova-Landau \cite{isabekova2025} & locations of MHIF-contracted providers and statistical-committee facilities & Kyrgyzstan, 148 and 759 entries & check of the district-hospital proxy & no travel time, no outcomes \\
+11 & Emilsson \cite{emilsson2026} & drive time on OSM roads to every mapped hospital, by capability tier & global & OSM road routing & not maternity-specific; no optimisation \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Research gap}\label{sec:gap}
+
+The prior work leaves three gaps.
+\begin{enumerate}
+\item \textbf{Access is not linked to maternal outcomes in Kyrgyzstan.} Studies of Kyrgyzstan describe quality, coverage and causes of death (Table~\ref{tab:kgzlit}). Facility locations have been compiled \cite{isabekova2025} and drive time to any mapped hospital is available from global maps \cite{emilsson2026}, but no study relates distance or travel time to the district birth facility to maternal outcomes, or models winter access for births. Maternal-care accessibility studies come mostly from South Asia and sub-Saharan Africa (Table~\ref{tab:methlit}, rows 5–9).
+\item \textbf{Mixed data levels.} Sub-national disparities are often discussed with national WHO indicators, without a design that keeps country, oblast and district evidence apart.
+\item \textbf{Efficiency rather than equity in location models.} Maternal-care network studies optimise average access or coverage within a threshold (rows 1–2, 9). They do not optimise the travel time of the worst-off births, and travel-speed uncertainty and seasonal closures are seldom propagated.
+\end{enumerate}
+
+This paper addresses the gaps with (1) an oblast and district access analysis with sensitivity to the facility definition (Sections~\ref{sec:m-desc} and \ref{sec:r-ineq}); (2) a level-separated data integration (Section~\ref{sec:data}); and (3) a validated travel-time model and an equity-aware location model with baselines, ablations, uncertainty and a winter scenario (Sections~\ref{sec:m-loc} and \ref{sec:r-loc}). The CVaR linearisation is a known technique; the contribution lies in its application and evaluation.
+
+
+\section{Materials and Methods}\label{sec:methods}
+
+All sources are open. Indicators are used at four separate geographic levels and never mixed: (a) country-year (WHO Global Health Observatory \cite{whogho}, World Bank World Development Indicators \cite{wdi}) for cross-country comparison; (b) oblast-year (National Statistical Committee of the Kyrgyz Republic \cite{statkg}) for registered births, deaths and maternity beds; (c) district and 1 km grid (WorldPop 2024 \cite{tatem2017}, OpenStreetMap \cite{osm}, geoBoundaries \cite{runfola2020}, the MHIF provider list \cite{mhif2023}) for population, facilities and roads; and (d) subgroups of the 2012 Demographic and Health Survey \cite{dhs2012}. No maternal-health outcome is claimed for any district, and national WHO indicators are not used to describe districts.
+
+\subsection{Data sources and units}\label{sec:data}
+
+\begin{table}[H]
+\caption{Data sources by geographic level.\label{tab:sources}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.83cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{5.13cm}>{\raggedright\arraybackslash}p{2.84cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Level} & \textbf{Source} & \textbf{Variables used} & \textbf{Units and years} & \textbf{Records} \\
+\midrule
+Country-year & World Bank WDI \cite{wdi} & NMR, MMR, skilled attendance, ANC1, GDP, health spending, beds, workforce, water, sanitation, fertility, rural share & 51 countries, 1990–2024 & 1,785 country-years (175 Central Asia) \\
+Country-year & WHO GHO \cite{whogho} & ANC4+, institutional delivery; infant and under-five mortality by sex; adolescent births; stunting & 5 countries, 1971–2024 & 219 Central Asian country-years; 3,344 rows in the supplied file \\
+Oblast-year & stat.gov.kg \cite{statkg} & births, population, registered IMR and NMR, maternal deaths, maternity beds & 7 oblasts and 2 cities, 2013–2026 & 119 rows; maternal deaths 2020–2024 \\
+1 km grid & WorldPop R2025A \cite{tatem2017} & population, women aged 15–49 & 2024 & 57,331 populated cells; 43 districts \\
+Points, lines & OpenStreetMap \cite{osm} & health facilities, main roads (motorway to tertiary) & snapshot 22 November 2026 & 761 facilities; 293 hospital objects; 171 hospital sites; 2,196 road segments \\
+Provider list & MHIF \cite{mhif2023}; Isabekova-Landau \cite{isabekova2025} & contracted health organisations and their addresses & 2023 & 149 entries; 41 district providers checked \\
+Terrain & ETOPO1 \cite{amante2009} & elevation (winter scenario) & 10 arc-minute grid & road-edge midpoints \\
+Polygons, lines & geoBoundaries \cite{runfola2020}; Natural Earth \cite{naturalearth} & oblast and district boundaries; country borders; major roads & -- & 7 oblasts, 43 districts, 51 countries; 105 road segments (sensitivity analysis only) \\
+Points & GeoNames \cite{geonames} & settlements of at least 500 people & -- & 111 places \\
+Survey subgroup & DHS 2012 \cite{dhs2012} & ANC4+, skilled attendance, facility delivery, NMR by region, residence and wealth & 2012 & 85 estimates \\
+Validation & OSRM \cite{luxen2011} & driving time to the nearest facility & queried 16 December 2026 & 600 demand blocks \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Data processing and integration}\label{sec:processing}
+
+Raw files are kept unchanged and every processed table is regenerated by code. Figure~\ref{fig:pipeline} summarises the pipeline and Table~\ref{tab:proclog} lists, for each analysis-ready table, what was merged, removed or flagged.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig01.jpg}
+\end{adjustwidth}
+\caption{Data pipeline from open sources through processing to the analysis-ready tables and the analyses of Section~\ref{sec:results}.\label{fig:pipeline}}
+\end{figure}
+
+\textbf{Step 1: keys and formats.} Country tables are keyed by ISO 3166 alpha-3 code and year, oblast tables by region and year, district tables by the geoBoundaries identifier. WDI files (one per indicator) were stacked into one wide table. stat.kg tables, published with one column per year, were reshaped to long format and merged on region and year.
+
+\textbf{Step 2: indicators and national values.} The supplied WHO RMNCH file (3,344 rows, 12 indicators, five countries, 1971–2024) is disaggregated by sex or age only; we used the national average of each indicator-year and computed sex gaps for infant and under-five mortality. Two indicators observed in a single year (adolescent physical activity 2010, air-pollution burden 2019) were dropped. Antenatal care, skilled attendance, institutional delivery and neonatal mortality were taken from the WHO GHO API and WDI.
+
+\textbf{Step 3: one source per indicator.} In the WHO API table, 162 country-years with several survey estimates were averaged and flagged. WHO and WDI publish the same UN IGME and UNICEF/WHO series in different release rounds; agreement was checked (NMR: mean absolute difference 0.03 per 1000 over 30 points; skilled attendance 0.19 percentage points over 27) and each indicator was taken from one source only.
+
+\textbf{Step 4: analysis window and missing values.} The country panel covers 51 countries in 1990–2024 (1,785 country-years, 175 for Central Asia). Modelling uses 2000–2023, the years with health-spending, water and sanitation series, leaving 1,224 country-years with an observed NMR. Slowly changing structural indicators (physicians, nurses and midwives, beds, skilled attendance) were carried forward within a country for at most five years, never backwards and never across a test split. Survey coverage indicators were not interpolated. Remaining gaps were filled inside each training fold.
+
+\textbf{Step 5: target leakage.} Under-five, infant and maternal mortality were removed from the predictors of NMR, because infant and under-five mortality contain neonatal deaths.
+
+\textbf{Step 6: plausibility flags.} Turkmenistan's modelled MMR of 5 per 100,000 (2023) is inconsistent with its NMR of 22.3 and under-five mortality of 40; the country stays in the panel with a flag and is excluded from benchmark comparisons.
+
+\textbf{Step 7: oblast statistics.} Births, population, registered infant and neonatal deaths, maternal deaths and maternity beds were transcribed from stat.kg open tables (a dash counted as zero deaths); births are the registered counts of the stat.kg open-data table (for Naryn, 5,090, 4,734, 7,278 and 6,898 in 2021–2024, which happen to sum to exactly 24,000): seven oblasts plus Bishkek and Osh city and the national total. Deaths are registered by place of occurrence and the perinatal referral centres are in the two cities, so Bishkek is combined with Chui and Osh city with Osh oblast whenever risks are compared. City births halved in the 2023 records (Bishkek 27,460 in 2022 and 12,980 in 2023; Osh city 12,309 and 6,850) while city populations grew, which points to a change in registration; 2022 births therefore set demand in the accessibility model. The registered national MMR for 2021–2024 is 24.9 per 100,000 (15.7–33.3 by year), well below the modelled 42 for 2023; the oblast tests use registered deaths, and under-registration of maternal deaths may differ between oblasts (Section~\ref{sec:limitations}).
+
+\textbf{Step 8: district geometry and population.} geoBoundaries ADM2 covers 41 rayons; Bishkek and Osh city were reconstructed from the ADM1 area outside the ADM2 polygons, giving 43 districts. WorldPop 2024 (1 km, constrained, UN-adjusted) gives 7.13 million people and 1.77 million women aged 15–49 nationally; 1.74 million (98.6\%) of these women fall inside the 43 district polygons, the rest in boundary slivers. District figures use the 1.74 million, national figures the 1.77 million.
+
+\textbf{Step 9: hospital sites.} From the OpenStreetMap snapshot of 22 November 2026 we extracted 761 health facilities, of which 293 objects carry a hospital tag and 32 an obstetric name or tag (maternity-tagged, a lower bound). OSM often maps one hospital as several objects (wards, the morgue, the X-ray unit) and tags village health posts as hospitals. In Naryn oblast, for example, the oblast hospital campus appeared as about 15 separate points. We therefore (i) removed 41 objects whose names mark primary care or non-inpatient units (feldsher-midwife posts, family-medicine centres and groups, polyclinics, dentistry, morgue, X-ray, pharmacy); (ii) merged the remaining 252 points lying within 500 m of each other into 182 sites; (iii) removed 12 sites that lie outside Kyrgyzstan, in the Uzbek, Tajik and Kazakh border areas that the OSM extract includes, because women cannot normally use those hospitals; and (iv) added the Toguz-Toro territorial hospital in Kazarman, which OSM omits (GeoNames 1528005 \cite{geonames}), giving 171 hospital sites (Table~\ref{tab:cleaning}). Counting the 12 foreign sites matters for Batken and is reported as a sensitivity analysis (Section~\ref{sec:r-ineq}). Straight-line distance from every populated 1 km cell to the nearest site was computed with a ball tree and aggregated to districts and oblasts as a women-weighted mean and as the share of women beyond 10 km and 30 km.
+
+\begin{table}[H]
+\caption{From OpenStreetMap hospital objects to hospital sites.\label{tab:cleaning}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.66cm}>{\raggedleft\arraybackslash}p{1.81cm}@{}}
+\toprule
+\textbf{Step} & \textbf{Count} \\
+\midrule
+OSM objects tagged as hospital & 293 \\
+removed: primary-care or non-inpatient name & 41 \\
+kept points & 252 \\
+sites after merging points within 500 m & 182 \\
+removed: sites outside Kyrgyzstan (12 OSM points; 3 more points outside Kyrgyzstan were already removed by name) & 12 \\
+added: Toguz-Toro territorial hospital, Kazarman & 1 \\
+hospital sites used & 171 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Step 10: inputs to the accessibility model.} The road graph is built from the OpenStreetMap main roads (motorway, trunk, primary, secondary and tertiary; 2,196 segments and 11,641 km inside a 15 km buffer around the country) of the same snapshot. As a sensitivity analysis the graph was also built from Natural Earth 1:10m roads \cite{naturalearth}, which map only 105 segments of major road in Kyrgyzstan (Section~\ref{sec:r-loc}). Vertices are snapped to a 500 m grid. The OSM main-road layer stops where unclassified and residential roads begin, so pieces of the layer closer than 5 km are joined by link edges that stand for those local roads, and the few remaining pieces are joined to the main graph through their closest node pair; the graph has 4,030 nodes, 3,018 road edges and 7,879 link edges. Demand comes from the population grid: 2022 births by oblast (population times the crude birth rate, 150,225 in total) are allocated to 1 km cells in proportion to women aged 15–49 and summed into 5,143 blocks of 5~km. An alternative road-spread layer, which places 55\% of births evenly along rural road points, is used as a sensitivity analysis (Section~\ref{sec:r-loc}).
+
+\textbf{Step 11: formats for the notebook.} GeoPackage and GeoTIFF layers were converted to GeoJSON and compressed NumPy arrays so that the notebook runs without GDAL. Country borders were simplified at 0.005° after checking that the contiguity graph stayed identical (102 edges).
+
+\begin{table}[H]
+\caption{Processing log: analysis-ready tables, size, operations, and what was removed or flagged.\label{tab:proclog}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.16cm}>{\raggedright\arraybackslash}p{2.62cm}>{\raggedright\arraybackslash}p{2.81cm}>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+\textbf{Table} & \textbf{Built from} & \textbf{Size} & \textbf{Operations} & \textbf{Removed or flagged} \\
+\midrule
+Country panel & WDI and WHO national values & 51 countries × 35 years = 1,785 rows & outer merge on country and year & U5MR, IMR, MMR kept for description only; Turkmenistan flagged \\
+Central Asia panel & subset of the country panel & 175 rows (5 × 35) & filter & none \\
+WHO survey coverage & GHO API & 219 Central Asian rows & 162 duplicate survey country-years averaged & ANC1 taken from WDI (WHO has 0–1 points per country) \\
+Oblast panel & stat.kg tables & 9 units and national total, 119 rows & wide to long; merge on region and year & 2023 onwards treated as a separate series (registration break) \\
+District table & WorldPop, OSM, geoBoundaries & 43 districts & zonal sums; nearest hospital site for every 1 km cell & 1.4\% of women in boundary slivers; 41 OSM objects removed, 252 points merged into 182 sites, 12 sites outside Kyrgyzstan removed, 1 hospital added \\
+Demand layer & WorldPop, stat.kg births 2022 & 5,143 blocks of 5 km & births allocated in proportion to women aged 15–49 & road-spread layer used for a sensitivity analysis only \\
+Road graph & OSM main roads & 4,030 nodes; 3,018 road and 7,879 link edges & 500 m snapping; links for gaps up to 5 km; ETOPO1 height per edge & Natural Earth graph kept for comparison only \\
+DHS subgroups & DHS Program API & 85 estimates & kept as published & not merged with 2024 data \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Data quality}\label{sec:quality}
+
+Annual series are complete for the modelled outcomes (NMR 25 of 25 years in all five countries, MMR 24 of 25), GDP, fertility and rural share. Survey indicators are sparse: institutional delivery has 4–8 survey years per country (5 in Kyrgyzstan) and ANC4+ 1–4 years, and the WDI antenatal-care series is missing for 84\% of the Central Asian panel. Missingness, survey coverage, WHO–WDI agreement and observation counts are given in Tables S1–S5 of the Supplementary Materials, and the WHO indicator inventory in Table S6. Appendix~\ref{app:A} documents every file.
+
+\subsection{Descriptive and inequality analysis}\label{sec:m-desc}
+
+Annual rates of reduction (ARR) come from 2000–2023 log-linear trends with Newey–\allowbreak West 95\% confidence intervals; between-country inequality uses the highest-to-lowest ratio and the population-weighted Gini coefficient. Oblast maternal mortality ratios are pooled over 2021–2024 with exact Poisson 95\% intervals and compared in a funnel plot with exact Poisson 95\% and 99.8\% limits around the national rate.
+
+The oblast tests of H1 and H2 relate registered maternal mortality and infant mortality (2021–2024) to five exposures: hospital sites per 100,000 women (H1), OSM hospital points per 100,000 women as mapped (H1), and the women-weighted mean distance to three facility sets (H2): cleaned hospital sites, maternity-tagged facilities and the district-hospital proxy of Section~\ref{sec:m-loc}; the share of women beyond 30 km from a site is a sixth exposure. With seven oblasts, $p$-values are exact: the observed Spearman $\rho$ is compared with all 5,040 permutations. A seventh exposure is the births-weighted road travel time to the district birth facility (the district-hospital proxy, Section~\ref{sec:m-loc}), so that straight-line and road access can be compared. The fourteen tests (seven exposures, two outcomes) are adjusted with the Holm method \cite{holm1979}. Because remote oblasts are also more rural and poorer, each test is repeated as a partial rank correlation that removes the women-weighted urban share. These analyses are exploratory and ecological.
+
+Further descriptive analyses (Supplementary Materials, Figures S1–S15) cover piecewise trends with one breakpoint, $\beta$- and $\sigma$-convergence across 51 countries, positive deviance of NMR against income and health spending, a correlation matrix, a Lorenz-type concentration curve of distance, district Moran's $I$ and LISA for access indicators across the 43-district contiguity graph (access only, since outcomes are not available by district), and a k-means typology of district access with $k$ chosen by the silhouette coefficient.
+
+\subsection{Travel time and equity-aware facility location}\label{sec:m-loc}
+
+\textbf{Facilities.} Existing maternity care is represented by an administrative proxy: one territorial hospital per district at its largest settlement, plus the perinatal centres in Bishkek and Osh (42 points). In Kyrgyzstan births take place in the maternity departments of territorial hospitals (now mostly merged into general-practice centres with beds, TsOVP) and in the oblast and city hospitals and perinatal centres \cite{moldoisaeva2022}; 32 of the 42 proxy points lie within 2 km of an OSM hospital site and 34 within 5 km. The proxy was checked against the 2023 list of providers contracted by the Mandatory Health Insurance Fund \cite{mhif2023}, the source of the 148-entry dataset of Isabekova-Landau \cite{isabekova2025}. For each district we took the settlement of its listed district inpatient provider, or of the oblast hospital where the district has none, and compared it with the proxy; all travel times were then recomputed with these MHIF-located providers in place of the proxy. The proxy therefore stands for the facility that a woman in labour is expected to reach, while the straight-line analysis of Section~\ref{sec:m-desc} uses every inpatient hospital site. The two definitions answer different questions, and Section~\ref{sec:r-loc} compares the districts they flag.
+
+\textbf{Travel times.} Free-flow speeds are 90, 70, 60, 50 and 40 km/h for motorway, trunk, primary, secondary and tertiary roads, multiplied by a calibration factor; link edges and the connection between a demand block and the network run at an off-network speed with a circuity factor of 1.3. Travel time $t_{ij}$ is the Dijkstra shortest path plus the two off-network links. The factor and the off-network speed were calibrated against OSRM routing on the full OpenStreetMap network \cite{luxen2011}: 600 demand blocks were drawn with probability proportional to births, OSRM gave the driving time to the nearest of the 42 facilities (one block routed through a foreign road was dropped), a random half (309 blocks) chose the parameters on a grid (factor 0.75–1.5, off-network speed 20–60 km/h; the graph is rebuilt for each pair) and the other half (290 blocks) measured the error. The selected values are a factor of 1.0 and 50 km/h (Table S14).
+
+\textbf{Winter scenario.} Terrain heights come from the ETOPO1 relief model on a 10 arc-minute grid \cite{amante2009}, interpolated to the midpoint of every edge. In winter, road speeds fall to 75\% below 2,000 m and to 50\% at or above 2,000 m, and link and off-network speeds are halved. A closure variant also removes every edge at or above 2,500 m. Because the 10 arc-minute grid smooths the relief, pass heights are under-stated and the scenario is a simple, conservative stress test rather than a model of particular closures. The location models are evaluated in winter with the summer sites and re-optimised for winter.
+
+\textbf{Location models.} When $p$ new sites (binary $z_j$) are added to the fixed network, demand block $i$ with birth share $w_i$ uses the closer of its baseline time $t^0_i$ and an opened site. Besides p-median (minimise $\sum_i w_i t_i$) and MCLP (maximise births within 60 minutes), the equity model minimises
+\begin{equation}
+(1-\lambda)\sum_i w_i t_i \;+\; \lambda\Big(\eta + \tfrac{1}{1-\alpha}\sum_i w_i u_i\Big), \qquad u_i \ge t_i - \eta,\; u_i \ge 0, \label{eq:cvar}
+\end{equation}
+the Rockafellar–Uryasev form of CVaR$_\alpha$, the mean travel time of the worst-off $1-\alpha$ share of births \cite{rockafellar2000}, with $\lambda = 0.5$ and $\alpha = 0.9$. All models are mixed-integer programs solved with HiGHS with a 300-second limit and a relative gap of $10^{-4}$; the solver status is reported. Candidates are 317 settlements and road points at least 5 km from an existing facility. Methods are compared on births-weighted mean time, 90th percentile, CVaR$_{90}$, births within 30, 60 and 120 minutes, the Gini coefficient of time, births beyond 120 minutes and runtime, against greedy addition and random siting (mean of 30 draws). Ablations remove each model component at $p = 5$, and 30 Monte-Carlo draws perturb every edge speed (log-normal, SD 0.2) and the off-network speed (25–75 km/h). Two further sensitivity analyses remove the road edges outside Kyrgyzstan and replace the proxy with the MHIF-located providers.
+
+\subsection{Experimental setup}\label{sec:setup}
+
+\begin{table}[H]
+\caption{Hypotheses, analyses and experimental settings.\label{tab:design}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.57cm}>{\raggedright\arraybackslash}p{12.9cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Setting} \\
+\midrule
+Hypotheses and analyses & H1: oblast tests of hospital density, maternity beds against deaths. H2: oblast tests of distance under four facility definitions and of road travel time, funnel plot, district access, travel time. H3: published evaluations only (not measured). H4: resource comparison across countries \\
+Software & Python 3, pandas, NumPy, SciPy (HiGHS MILP, Dijkstra), scikit-learn, GeoPandas, Shapely, NetworkX, Matplotlib; runs in Jupyter \\
+Randomness & seed 42 for permutations, random siting and Monte-Carlo draws; seed 7 for the OSRM sample, seed 1 for its split \\
+Oblast tests & Spearman $\rho$ with exact permutation $p$ (5,040 orderings); Holm correction over 14 tests; partial rank correlation removing urban share \\
+Travel time & OSM main roads, free-flow 40–90 km/h × 1.0, link and off-network 50 km/h, circuity 1.3; calibrated on 309 and tested on 290 OSRM blocks \\
+Optimisation & $p \in \{3, 5, 10\}$; random (mean of 30), greedy, p-median, MCLP-60, Equity-CVaR ($\lambda = 0.5$, $\alpha = 0.9$); HiGHS, 300 s limit, gap $10^{-4}$; ablations at $p = 5$ \\
+Uncertainty and scenarios & exact Poisson intervals; 30 Monte-Carlo speed draws; winter scenario (speeds × 0.75 below and × 0.5 above 2,000 m; closure of edges above 2,500 m); roads outside Kyrgyzstan removed; MHIF-located providers in place of the proxy \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Use of generative AI}
+
+Claude Opus 5.5 (Anthropic) was used to write analysis code and to draft text and figures; all computations were run in the accompanying notebook and checked by the authors (see Acknowledgments).
+
+\section{Results}\label{sec:results}
+
+The main text keeps the figures and tables that carry the argument. Supporting figures are Figures S1–S22 and supporting tables Tables S1–S24 in the Supplementary Materials, which also report the country-level prediction benchmark (Section S1).
+
+\subsection{Kyrgyzstan in Central Asia: outcomes and the widening gap}\label{sec:r-ca}
+
+\begin{table}[H]
+\caption{Latest neonatal and maternal mortality, Central Asia (UN IGME and MMEIG estimates via WDI).\label{tab:latest}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.19cm}>{\raggedleft\arraybackslash}p{1.37cm}>{\raggedleft\arraybackslash}p{0.91cm}>{\raggedleft\arraybackslash}p{1.37cm}>{\raggedleft\arraybackslash}p{2.01cm}>{\raggedleft\arraybackslash}p{1.64cm}>{\raggedleft\arraybackslash}p{0.91cm}@{}}
+\toprule
+\textbf{Country} & \textbf{NMR /1000} & \textbf{Year} & \textbf{NMR 2000} & \textbf{Change since 2000, \%} & \textbf{MMR /100,000} & \textbf{Year} \\
+\midrule
+Kazakhstan & 3.9 & 2024 & 23.6 & -83.5 & 10 & 2023 \\
+Uzbekistan & 7.7 & 2024 & 28.1 & -72.6 & 26 & 2023 \\
+Kyrgyzstan & 10.8 & 2024 & 20.6 & -47.6 & 42 & 2023 \\
+Tajikistan & 11.1 & 2024 & 26.2 & -57.6 & 14 & 2023 \\
+Turkmenistan & 22.3 & 2024 & 29.4 & -24.1 & 5 & 2023 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig02.jpg}
+\end{adjustwidth}
+\caption{Neonatal and maternal mortality, Kyrgyzstan (orange) and the other Central Asian countries (grey), 2000–2024.\label{fig:ca}}
+\end{figure}
+
+Across the five countries in 2000–2024, NMR averaged 16.8 per 1000 (SD 6.8) and modelled MMR 32.4 per 100,000 (Table S15). Kyrgyzstan's NMR of 10.8 (2024) is the third lowest of five and 2.8 times Kazakhstan's 3.9; it fell by 48\% since 2000, against 84\% in Kazakhstan and 73\% in Uzbekistan (Table~\ref{tab:latest}, Figure~\ref{fig:ca}). Its modelled MMR (42 per 100,000 in 2023) is the highest in the region. NMR fell by 3.1\% a year (95\% CI 2.7–3.4) in Kyrgyzstan, 8.6\% in Kazakhstan and 6.1\% in Uzbekistan; MMR by 2.2\% a year (1.6–2.9) against 6.9\% in Kazakhstan. The population-weighted Gini of NMR across the five countries rose from 0.05 (2000) to 0.27 (2024).
+
+The breakpoint analysis (Figure S3) dates the gap to a slow start. Kyrgyzstan's modelled MMR was flat or rising until 2007 and has fallen 3.1\% a year since; its NMR fell 1.4\% a year until 2007 and 3.6\% a year afterwards. Kazakhstan, Tajikistan and Uzbekistan slowed after 2017–2018. Kyrgyzstan's current pace is therefore similar to its neighbours', and the difference arose in 2000–2007. Across the 51 countries, those with higher NMR in 2000 reduced it faster ($\beta$ slope 0.84, 95\% CI 0.23–1.46); Central Asia diverged instead, with the SD of log NMR rising from 0.14 to 0.61 (Figure S4).
+
+\subsection{Coverage of care and health-system resources}\label{sec:r-cov}
+
+Kyrgyzstan reports 94.4\% ANC4+ (2023), 99.8\% skilled attendance (2023) and 100\% institutional delivery (2020). Only Tajikistan shows a real coverage gap (88.2\% facility births, 62.1\% ANC4+), yet its NMR (11.1) is almost the same as Kyrgyzstan's (Figure S5).
+
+\begin{table}[H]
+\caption{Health-system resources in Central Asia (latest year) and Kyrgyzstan's rank.\label{tab:resources}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.83cm}>{\raggedleft\arraybackslash}p{1.59cm}>{\raggedleft\arraybackslash}p{1.7cm}>{\raggedleft\arraybackslash}p{2.02cm}>{\raggedleft\arraybackslash}p{2.34cm}>{\raggedleft\arraybackslash}p{1.91cm}>{\raggedleft\arraybackslash}p{2.02cm}@{}}
+\toprule
+\textbf{Country} & \textbf{Beds /1000} & \textbf{Physicians /1000} & \textbf{Nurses and midwives /1000} & \textbf{Health spending per capita, US\$} & \textbf{Health spending, \% GDP} & \textbf{Adolescent fertility /1000} \\
+\midrule
+Kazakhstan & 6.54 & 3.75 & 6.49 & 489.71 & 3.77 & 17.44 \\
+Kyrgyzstan & 3.73 & 1.57 & 4.08 & 96.65 & 4.50 & 27.53 \\
+Tajikistan & 4.04 & 1.87 & 6.45 & 85.15 & 7.44 & 39.44 \\
+Turkmenistan & 3.60 & 1.93 & 3.49 & 581.38 & 5.50 & 20.14 \\
+Uzbekistan & 4.89 & 2.80 & 11.08 & 192.12 & 6.74 & 34.14 \\
+\midrule
+Kyrgyzstan rank of 5 (1 = highest) & 4 & 5 & 4 & 4 & 4 & 3 \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+Kyrgyzstan ranks fourth of five in hospital beds (3.73 per 1000), last in physicians (1.57), fourth in nurses and midwives (4.08) and fourth in health spending per person (US\$97 against US\$490 in Kazakhstan; Table~\ref{tab:resources}). Across the 51 countries, NMR correlates with health spending per capita ($\rho = -0.78$), GDP per capita ($-0.77$), adolescent fertility ($+0.76$) and basic water ($-0.68$), while hospital beds ($-0.09$) and skilled attendance ($-0.08$) are nearly unrelated (Figure S6). Given its income, Kyrgyzstan's expected NMR in 2023 is 12.2 and the observed value 10.9 (ratio 0.89; ratio 0.96 given its spending; Figure S7).
+
+\subsection{Inequalities inside Kyrgyzstan}\label{sec:r-ineq}
+
+\begin{table}[H]
+\caption{Maternity beds, births and registered maternal deaths in Kyrgyzstan, 2021–2024 (exact Poisson 95\% CI).\label{tab:beds}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Year} & \textbf{Maternity beds} & \textbf{Births} & \textbf{Maternal deaths} & \textbf{Beds per 1000 births} & \textbf{Registered MMR /100,000} & \textbf{95\% CI} \\
+\midrule
+2021 & 2,708 & 150,164 & 50 & 18.0 & 33.3 & 24.7–43.9 \\
+2022 & 2,781 & 150,225 & 41 & 18.5 & 27.3 & 19.6–37.0 \\
+2023 & 2,666 & 145,977 & 33 & 18.3 & 22.6 & 15.6–31.7 \\
+2024 & 2,672 & 140,419 & 22 & 19.0 & 15.7 & 9.8–23.7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize 2021 includes deaths during the COVID-19 peak; birth registration changed in 2023.}
+\end{table}
+
+Maternity beds stayed almost constant in 2021–2024 (2,708 to 2,672) while registered maternal deaths fell from 50 to 22 (Table~\ref{tab:beds}). This series is weak evidence of improvement. The 2021 figure includes COVID-19 deaths, the 2023 records show a break in birth registration, and the counts are small; from 2022 (41 deaths) to 2024 (22) the intervals still overlap. We therefore do not attribute the decline to any programme.
+
+\begin{table}[H]
+\caption{Hospital density, distance to a hospital site, urban share and registered outcomes by oblast, 2021–2024.\label{tab:oblast}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.53cm}>{\raggedleft\arraybackslash}p{1.05cm}>{\raggedleft\arraybackslash}p{0.96cm}>{\raggedleft\arraybackslash}p{1.31cm}>{\raggedleft\arraybackslash}p{1.13cm}>{\raggedleft\arraybackslash}p{1.13cm}>{\raggedleft\arraybackslash}p{1.05cm}>{\raggedleft\arraybackslash}p{1.05cm}>{\raggedleft\arraybackslash}p{1.22cm}>{\raggedleft\arraybackslash}p{2.27cm}>{\raggedleft\arraybackslash}p{0.87cm}@{}}
+\toprule
+\textbf{Oblast} & \textbf{OSM hospital points} & \textbf{Hospital sites} & \textbf{Sites per 100,000 women} & \textbf{Mean distance, km} & \textbf{Women > 30 km, \%} & \textbf{Urban share, \%} & \textbf{Maternal deaths} & \textbf{Births} & \textbf{MMR /100,000 (95\% CI)} & \textbf{IMR /1000} \\
+\midrule
+Talas & 14 & 7 & 11.2 & 12.1 & 7.9 & 11.7 & 13 & 22,194 & 58.6 (31.2–100.2) & 14.6 \\
+Issyk-Kul & 15 & 12 & 9.8 & 11.2 & 10.2 & 19.4 & 17 & 38,417 & 44.2 (25.8–70.8) & 12.3 \\
+Naryn & 42 & 18 & 23.2 & 9.7 & 6.8 & 11.4 & 10 & 24,000 & 41.7 (20.0–76.6) & 8.1 \\
+Jalal-Abad & 42 & 26 & 8.0 & 8.8 & 7.0 & 26.6 & 31 & 117,060 & 26.5 (18.0–37.6) & 12.3 \\
+Batken & 9 & 7 & 6.3 & 12.4 & 8.4 & 10.8 & 13 & 55,481 & 23.4 (12.5–40.1) & 12.4 \\
+Osh (with Osh city) & 75 & 45 & 9.5 & 5.2 & 1.3 & 38.8 & 33 & 166,585 & 19.8 (13.6–27.8) & 13.9 \\
+Chui (with Bishkek) & 65 & 50 & 8.7 & 3.5 & 0.4 & 60.8 & 29 & 163,048 & 17.8 (11.9–25.5) & 16.8 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Women aged 15–49 (WorldPop 2024); distances are straight-line, women-weighted, to hospital sites inside Kyrgyzstan. Deaths and births by place of occurrence; births are registered counts (stat.kg). Sites and OSM points are counted inside Kyrgyzstan and inside the 43 district polygons (165 of 171 sites; 262 of 293 OSM points). The remaining 6 sites (16 OSM points) lie in the towns of Batken and Kyzyl-Kiya, which the geoBoundaries district polygons leave out, and 15 OSM points lie outside Kyrgyzstan: 3 were removed by name and the other 12 form the 12 sites removed in Table~\ref{tab:cleaning} (262 + 16 + 15 = 293).}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[H]
+\caption{Spearman correlations between access and registered outcomes across seven oblasts, 2021–2024 (exploratory).\label{tab:spearman}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62cm}>{\raggedright\arraybackslash}p{6.46cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedleft\arraybackslash}p{1.04cm}>{\raggedleft\arraybackslash}p{1.35cm}>{\raggedleft\arraybackslash}p{1.87cm}>{\raggedleft\arraybackslash}p{2.71cm}@{}}
+\toprule
+\textbf{H} & \textbf{Exposure} & \textbf{Outcome} & \textbf{$\rho$} & \textbf{Exact $p$} & \textbf{Holm $p$ (14 tests)} & \textbf{Partial $\rho$, urban share removed} \\
+\midrule
+H1 & Hospital sites per 100,000 women & MMR & 0.61 & 0.167 & 1.000 & 0.64 \\
+H1 & Hospital sites per 100,000 women & IMR & -0.23 & 0.623 & 1.000 & -0.19 \\
+H1 & OSM hospital points per 100,000 women (as mapped) & MMR & 0.50 & 0.267 & 1.000 & 0.53 \\
+H1 & OSM hospital points per 100,000 women (as mapped) & IMR & -0.31 & 0.512 & 1.000 & -0.29 \\
+H2 & Mean distance to a hospital site & MMR & 0.64 & 0.139 & 1.000 & 0.43 \\
+H2 & Mean distance to a hospital site & IMR & -0.25 & 0.590 & 1.000 & 0.46 \\
+H2 & Women > 30 km from a hospital site, \% & MMR & 0.68 & 0.110 & 1.000 & 0.52 \\
+H2 & Women > 30 km from a hospital site, \% & IMR & -0.38 & 0.401 & 1.000 & -0.10 \\
+H2 & Mean distance to a maternity-tagged facility & MMR & 0.75 & 0.066 & 0.928 & 0.71 \\
+H2 & Mean distance to a maternity-tagged facility & IMR & -0.23 & 0.623 & 1.000 & 0.51 \\
+H2 & Mean distance to the district-hospital proxy & MMR & 0.25 & 0.595 & 1.000 & -0.22 \\
+H2 & Mean distance to the district-hospital proxy & IMR & -0.72 & 0.079 & 1.000 & -0.61 \\
+H2 & Road travel time to the district-hospital proxy (births-weighted) & MMR & 0.21 & 0.662 & 1.000 & -0.17 \\
+H2 & Road travel time to the district-hospital proxy (births-weighted) & IMR & -0.67 & 0.116 & 1.000 & -0.54 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Exact $p$: two-sided, all 5,040 permutations of seven ranks. MMR: registered maternal deaths per 100,000 births; IMR: registered infant deaths per 1000 births.}
+\end{adjustwidth}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig03.jpg}
+\end{adjustwidth}
+\caption{Registered maternal mortality 2021–2024 (95\% CI) against hospital sites per 100,000 women (left) and women-weighted distance to the nearest hospital site (right), seven oblasts (Bishkek merged with Chui, Osh city with Osh).\label{fig:oblast}}
+\end{figure}
+
+Hospital density does not track maternal mortality (Tables~\ref{tab:oblast} and \ref{tab:spearman}). The sign runs against H1: with cleaned sites $\rho = 0.61$ (exact $p$ = 0.17), and Naryn has both the highest density (23 sites per 100,000 women) and the third-highest MMR (41.7). Cleaning reduced Naryn from 42 OSM points to 18 sites but did not change its rank.
+
+No access measure is significantly associated with maternal mortality once only hospitals inside Kyrgyzstan are counted. Women-weighted distance to the nearest hospital site gives $\rho = 0.64$ (exact $p = 0.14$) and the share of women beyond 30 km $\rho = 0.68$ ($p = 0.11$); the strongest association is with maternity-tagged facilities ($\rho = 0.75$, $p = 0.066$). After Holm correction over the 14 tests every adjusted $p$ is above 0.9 (Figure~\ref{fig:oblast}). The most remote oblasts by straight line are Batken (12.4 km), Talas (12.1) and Issyk-Kul (11.2); Talas (MMR 58.6, 95\% CI 31.2–100.2) and Issyk-Kul (44.2) have high registered MMR, but Batken has one of the lowest (23.4). Road access to the district birth facility shows no association either: births-weighted road travel time to the district-hospital proxy is longest in Batken (35.5 min) and shortest in Chui (14.2 min), and its correlation with MMR is $\rho = 0.21$ (exact $p = 0.66$).
+
+The result is sensitive to the 12 hospital sites in the Uzbek, Tajik and Kazakh border areas that the OSM extract includes. Counting them lowers Batken's mean distance from 12.4 to 8.9 km (Table S24) and gives $\rho = 0.96$ (exact $p = 0.003$, Holm $p = 0.039$). Women in Batken cannot normally use hospitals in the Sokh or Isfara areas, so the Kyrgyz-only definition is the appropriate one, and an association that depends on these sites is fragile. Three further points limit any access interpretation. First, $n = 7$ and each oblast has 10–33 deaths. Second, distance to any hospital may mark the general remoteness and deprivation of Talas, Issyk-Kul and Naryn rather than the obstetric journey (Section~\ref{sec:discussion}). Third, infant mortality does not follow the maternal pattern: every distance measure has a negative $\rho$ with IMR, from $-0.25$ (sites) to $-0.72$ (proxy distance, exact $p = 0.079$) and $-0.67$ (road time). Infant deaths, like maternal deaths, are registered where they occur, and sick infants are referred to the city and oblast-centre hospitals; Chui with Bishkek, the least remote oblast, has the highest registered IMR (16.8). The IMR pattern can therefore reflect referral and registration rather than lower risk in remote areas, but the data cannot separate the two.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig04.jpg}
+\caption{Funnel plot of registered maternal mortality for the seven oblasts (Bishkek merged with Chui, Osh city with Osh), 2021–2024, with exact Poisson 95\% and 99.8\% control limits around the national rate.\label{fig:funnel}}
+\end{figure}
+
+The funnel plot accounts for the different numbers of births (Figure~\ref{fig:funnel}). Talas (13 deaths against 5.5 expected; SMR 2.35, $p = 0.009$) and Issyk-Kul (17 against 9.6; SMR 1.78, $p = 0.037$) lie above the 95\% limit, and Naryn is high but inside it (SMR 1.68). The national registered rate is 24.9 per 100,000. The funnel uses the same seven merged units as the oblast tests; across these seven units neither exceedance survives a Holm correction (adjusted $p$ = 0.064 for Talas and 0.22 for Issyk-Kul), so the funnel plot shows two oblasts with high registered MMR without confirming that they are outliers.
+
+\begin{table}[H]
+\caption{Straight-line access of women aged 15–49 under four facility definitions, 2024.\label{tab:access}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.78cm}>{\raggedleft\arraybackslash}p{1.28cm}>{\raggedleft\arraybackslash}p{1.59cm}>{\raggedleft\arraybackslash}p{1.59cm}>{\raggedleft\arraybackslash}p{1.59cm}@{}}
+\toprule
+\textbf{Facility set} & \textbf{Facilities} & \textbf{Mean distance, km} & \textbf{Women > 10 km, \%} & \textbf{Women > 30 km, \%} \\
+\midrule
+Hospital sites (cleaned, main definition) & 171 & 6.7 & 20.5 & 3.6 \\
+OSM hospital points as mapped & 278 & 6.6 & 19.6 & 3.7 \\
+Maternity-tagged facilities (lower bound) & 32 & 29.8 & 54.8 & 26.3 \\
+District-hospital proxy (largest settlement) & 41 & 12.9 & 41.9 & 12.1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize 1.74 million women in 43 districts; facilities inside Kyrgyzstan only. The proxy counts 41 points because the two perinatal centres coincide with district centres.}
+\end{table}
+
+Distance to hospital care is concentrated (Table~\ref{tab:access}). Of the 1.74 million women aged 15–49 inside the districts, about 357,000 (20.5\%) live more than 10 km and 63,000 (3.6\%) more than 30 km in straight line from a hospital site in Kyrgyzstan. The women-weighted Gini of district mean distance is 0.37, and the 10\% of women in the most remote districts carry 26\% of all woman-kilometres (Figure S12). In Talas and Batken only 50\% of women live within 10 km of a site, against 91\% in Chui. Maternity-tagged facilities are 30 km away on average, but 32 objects is a lower bound of OSM tagging, not a count of maternity units.
+
+\begin{table}[H]
+\caption{The ten districts with the most women aged 15–49 living more than 30 km from a hospital site.\label{tab:top10}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.94cm}>{\raggedright\arraybackslash}p{1.68cm}>{\raggedleft\arraybackslash}p{1.41cm}>{\raggedleft\arraybackslash}p{1.41cm}>{\raggedleft\arraybackslash}p{1.41cm}>{\raggedleft\arraybackslash}p{1.41cm}>{\raggedleft\arraybackslash}p{1.15cm}@{}}
+\toprule
+\textbf{District} & \textbf{Oblast} & \textbf{Women 15–49} & \textbf{Mean distance, km} & \textbf{Women > 30 km, \%} & \textbf{Women > 30 km} & \textbf{Hospital sites} \\
+\midrule
+Leilek & Batken & 43,755 & 15.3 & 15.7 & 6,848 & 2 \\
+Toktogul & Jalal-Abad & 30,907 & 15.0 & 19.5 & 6,042 & 4 \\
+Bazar-Korgon & Jalal-Abad & 45,954 & 11.7 & 11.7 & 5,389 & 1 \\
+Issyk Kul & Issyk-Kul & 30,523 & 13.2 & 15.9 & 4,840 & 3 \\
+Chatkal & Jalal-Abad & 7,377 & 34.5 & 58.0 & 4,282 & 1 \\
+Aksy & Jalal-Abad & 37,869 & 13.0 & 10.8 & 4,082 & 2 \\
+Jeti-Oguz & Issyk-Kul & 21,097 & 13.5 & 19.2 & 4,047 & 2 \\
+Kara-Buura & Talas & 15,214 & 17.2 & 25.9 & 3,940 & 1 \\
+Jumgal & Naryn & 12,000 & 19.6 & 26.6 & 3,188 & 1 \\
+Suzak & Jalal-Abad & 117,994 & 5.2 & 2.5 & 2,912 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig05.jpg}
+\end{adjustwidth}
+\caption{Share of women aged 15–49 living more than 30 km (straight line) from a hospital site, by district, 2024.\label{fig:district}}
+\end{figure}
+
+Chatkal (58\% of women beyond 30 km), Chong-Alay (35\%), Jumgal (27\%) and Kara-Buura (26\%) are the most remote districts (Table~\ref{tab:top10}, Figure~\ref{fig:district}). Leilek in Batken has the largest number of remote women (6,800) once the hospitals across the border are excluded; the other districts on the list lie in Jalal-Abad, Issyk-Kul, Naryn and Talas. Before the Kazarman hospital was added, Toguz-Toro appeared with 98.5\% of women beyond 30 km; with the hospital it has 2.2\%. Access is spatially clustered across the 43 districts: Moran's $I$ is 0.32 for mean distance ($p = 0.001$) and 0.31 for main-road density ($p = 0.008$), while hospital density is not clearly clustered ($I = 0.16$, $p = 0.051$; Figure S13). A k-means typology (best $k = 5$, silhouette 0.32) separates an urban core (Bishkek and Tokmok, 322,000 women), 14 valley districts (865,000 women), 15 remote districts (371,000 women), 5 mountain districts with many small hospitals (85,000 women) and 7 most remote districts where 29\% of women live beyond 30 km (102,000 women; Figure S14). In the 2012 DHS, facility delivery was at least 98.4\% in every residence and wealth group, while ANC4+ was lower in rural areas (80.7\% against 93.3\%) and the poorest quintiles (about 80–83\% against 97.9\%); NMR differences had overlapping intervals (Figure S15).
+
+\subsection{Travel time and equity-aware facility location}\label{sec:r-loc}
+
+\textbf{Validation.} With Natural Earth major roads instead of OSM roads, the calibrated model has a test error against OSRM of +2.0 minutes, an absolute error of 11.0 minutes, about half of the mean travel time, and a correlation of only 0.73 (Table~\ref{tab:osrm}, Figure~\ref{fig:osrm}); most of that scatter comes from the coarse road layer. Built on the OpenStreetMap main roads, the uncalibrated model overestimates OSRM times by 16 minutes because it reaches the network too slowly; after calibration (free-flow speeds unchanged, off-network and link speed 50 km/h) the test error is $-1.2$ minutes, the absolute error 5.4 minutes and the correlation 0.90 (rank correlation 0.94). An absolute error of 5 minutes is about a quarter of the mean travel time (22.4 minutes), so oblast and national summaries are reliable and single 5 km blocks are approximately right. District rankings are moderately stable: under the 30 Monte-Carlo speed draws described below, the ten districts with the largest share of births beyond 60 minutes share a median of 8 (range 7–9) districts with the baseline list, and 6 of the 10 baseline districts stay in the list in at least 80\% of draws.
+
+\begin{table}[H]
+\caption{Modelled travel time against OSRM road routing, test half of the validation sample (290 demand blocks).\label{tab:osrm}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.06cm}>{\raggedleft\arraybackslash}p{1.12cm}>{\raggedleft\arraybackslash}p{1.12cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.35cm}@{}}
+\toprule
+\textbf{Model} & \textbf{MAE, min} & \textbf{Bias, min} & \textbf{Pearson $r$} & \textbf{Spearman $\rho$} \\
+\midrule
+Sensitivity: Natural Earth major roads, calibrated (speeds × 1.25, off-network 50 km/h) & 11.00 & 1.96 & 0.73 & 0.88 \\
+OSM main roads, uncalibrated (speeds × 1.0, off-network 20 km/h) & 17.07 & 16.24 & 0.88 & 0.92 \\
+OSM main roads, calibrated (speeds × 1.0, off-network 50 km/h; main model) & 5.37 & -1.16 & 0.90 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig06.jpg}
+\end{adjustwidth}
+\caption{Modelled travel time against OSRM road routing for 599 demand blocks: sensitivity model on Natural Earth major roads (left) and main model on OpenStreetMap main roads (right), both calibrated. Grey: training half; blue: test half; dashed: equality.\label{fig:osrm}}
+\end{figure}
+
+\textbf{Demand layer.} The road-spread layer places 55\% of births evenly along rural road points, so mountain roads with few residents received as many births as valley villages; in Chui, 36 of 88 rural road points lay in the mountains south of 42.55°N, where WorldPop places 0.05\% of the oblast's women. On the same network the road-spread layer gives a national mean of 35.1 minutes and CVaR$_{90}$ of 140.9 minutes, against 22.4 and 68.4 with the grid layer; Issyk-Kul (90.7 against 28.6 minutes) and Naryn change most (Table~\ref{tab:demand}). The choice of sites is also sensitive to demand: Equity-CVaR optimised on the road-spread layer shares none of its five sites with the solution optimised on the grid layer, and when both are evaluated on the grid layer its CVaR$_{90}$ is 63.4 minutes against 56.0.
+
+\begin{table}[H]
+\caption{Births-weighted travel time to the nearest proxy facility under two demand layers (same calibrated network).\label{tab:demand}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.93cm}>{\raggedleft\arraybackslash}p{3.17cm}>{\raggedleft\arraybackslash}p{3.17cm}@{}}
+\toprule
+\textbf{Oblast} & \textbf{WorldPop grid demand (main)} & \textbf{Road-spread demand (sensitivity)} \\
+\midrule
+Batken & 35.5 & 38.5 \\
+Chui & 14.2 & 23.2 \\
+Issyk-Kul & 28.6 & 90.7 \\
+Jalal-Abad & 28.1 & 33.1 \\
+Naryn & 25.1 & 55.4 \\
+Osh & 22.3 & 33.9 \\
+Talas & 21.2 & 39.3 \\
+\midrule
+Kyrgyzstan: mean, min & 22.4 & 35.1 \\
+Kyrgyzstan: CVaR$_{90}$, min & 68.4 & 140.9 \\
+Kyrgyzstan: births within 60 min, \% & 93.7 & 80.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Existing network.} The births-weighted mean travel time to the nearest proxy facility is 22.4 minutes; 93.7\% of births are within 60 minutes and 99.7\% within 120 minutes, and about 420 births a year (0.3\%) are more than two hours away (Table~\ref{tab:existing}, Figure~\ref{fig:existing}). The worst-off 10\% of births average 68.4 minutes (Gini 0.45). Batken has the longest journeys (mean 35.5 minutes, 22.6\% of births beyond 60 minutes), followed by Issyk-Kul (28.6) and Jalal-Abad (28.1); Chui is closest (14.2).
+
+\textbf{Roads outside Kyrgyzstan.} The OSM extract reaches into the neighbouring countries, and 675 of the 10,897 road and link edges lie outside Kyrgyzstan. Removing them changes little: 2.9\% of births (4,345) have a nearest-facility time more than one minute longer, almost all in Batken (29.5\% of the oblast's births), whose mean rises from 35.5 to 36.4 minutes; the national mean changes from 22.4 to 22.5 minutes and CVaR$_{90}$ from 68.4 to 68.7 (Table S18). In the OSRM sample, 29 of 600 blocks have a modelled route that uses foreign roads. Re-optimising Equity-CVaR on the Kyrgyz-only network selects the same five sites. With Natural Earth roads instead, removing foreign edges would raise Batken's mean from 51 to 115 minutes, because that layer has few Kyrgyz roads in the south-west; the border effect is a property of the coarse layer.
+
+\begin{table}[H]
+\caption{Travel time to the nearest facility of the existing proxy network by oblast (estimated births 2022).\label{tab:existing}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Oblast} & \textbf{Births} & \textbf{Mean time, min} & \textbf{Births > 60 min, \%} \\
+\midrule
+Batken & 13,656 & 35.5 & 22.6 \\
+Issyk-Kul & 9,029 & 28.6 & 15.7 \\
+Jalal-Abad & 28,195 & 28.1 & 11.8 \\
+Naryn & 4,734 & 25.1 & 7.1 \\
+Osh (with Osh city) & 42,122 & 22.3 & 1.6 \\
+Talas & 5,153 & 21.2 & 4.7 \\
+Chui (with Bishkek) & 47,336 & 14.2 & 0.9 \\
+\midrule
+Kyrgyzstan & 150,225 & 22.4 & 6.3 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize National: 90th percentile 49.5 min; CVaR$_{90}$ 68.4 min; 73.8\%, 93.7\% and 99.7\% of births within 30, 60 and 120 min; Gini 0.45; about 416 births beyond 120 min.}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig07.jpg}
+\end{adjustwidth}
+\caption{Modelled travel time to the nearest maternity unit on the existing proxy network; each 5 km demand block is coloured by travel time, with size proportional to estimated births.\label{fig:existing}}
+\end{figure}
+
+\textbf{Two facility definitions.} The straight-line analysis (Section~\ref{sec:r-ineq}) and the travel-time model use different facility sets, so they flag different districts. Across the 41 districts with demand blocks, the women-weighted distance to a hospital site and the births-weighted travel time to the proxy have $\rho = 0.55$, and the two top-10 lists share five districts (Bazar-Korgon, Issyk Kul, Jumgal, Leilek, Toktogul; Table S16). Districts such as Kadamjay, Batken and Kara-Kulja have hospital sites nearby but are far from their district facility by road, while Chatkal, Chong-Alay and Kemin are far from any site in a straight line but have moderate travel times to their district facility. The first list describes the presence of any inpatient hospital; the second describes the journey to the unit expected to manage a birth.
+
+\textbf{Check against the MHIF provider list.} In 28 of 41 districts the proxy lies in the same settlement as the district's inpatient provider in the 2023 MHIF list, and in 37 it lies at some MHIF-listed inpatient provider, usually the general-practice centre of a second town or an oblast hospital (Table S19). The clearest mismatches are Nookat, where the proxy is Kyzyl-Kiya instead of Nookat; Issyk Kul, where it is Balykchy instead of Cholpon-Ata; and Aksy, Toktogul, Kadamjay and Batken, where it is another town of the district. With the MHIF-located providers in place of the proxy, the national mean barely changes (22.6 against 22.4 minutes), but CVaR$_{90}$ falls from 68.4 to 61.3 minutes and births beyond two hours from 416 to 196, because several remote districts are closer to their real provider (Table S20). The proxy therefore overstates the tail somewhat, and the location results below should be read with that in mind.
+
+\begin{table}[H]
+\caption{Facility-location methods for $p$ = 3, 5 and 10 added units (births-weighted, minutes).\label{tab:methods}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44cm}>{\raggedright\arraybackslash}p{2.78cm}>{\raggedleft\arraybackslash}p{0.87cm}>{\raggedleft\arraybackslash}p{0.87cm}>{\raggedleft\arraybackslash}p{1.04cm}>{\raggedleft\arraybackslash}p{1.13cm}>{\raggedleft\arraybackslash}p{1.13cm}>{\raggedleft\arraybackslash}p{1.22cm}>{\raggedleft\arraybackslash}p{0.78cm}>{\raggedleft\arraybackslash}p{1.22cm}>{\raggedleft\arraybackslash}p{1.13cm}>{\raggedright\arraybackslash}p{1.74cm}@{}}
+\toprule
+\textbf{$p$} & \textbf{Method} & \textbf{Mean} & \textbf{P90} & \textbf{CVaR$_{90}$} & \textbf{$\le$30 min, \%} & \textbf{$\le$60 min, \%} & \textbf{$\le$120 min, \%} & \textbf{Gini} & \textbf{Births > 120 min} & \textbf{Runtime, s} & \textbf{Status} \\
+\midrule
+0 & Existing network & 22.4 & 49.5 & 68.4 & 73.8 & 93.7 & 99.7 & 0.45 & 416 & 0.0 & -- \\
+\midrule
+3 & Random (mean of 30) & 22.1 & 48.8 & 66.9 & 74.3 & 94.1 & 99.7 & 0.45 & 387 & 0.0 & -- \\
+3 & Greedy add & 20.0 & 46.4 & 61.9 & 79.1 & 95.5 & 99.8 & 0.44 & 248 & 0.0 & heuristic \\
+3 & p-median & 20.0 & 46.4 & 61.9 & 79.1 & 95.5 & 99.8 & 0.44 & 248 & 1.3 & optimal \\
+3 & MCLP 60 min & 20.8 & 45.4 & 58.4 & 75.8 & 96.7 & 99.8 & 0.42 & 252 & 0.1 & optimal \\
+3 & Equity-CVaR & 20.8 & 45.3 & 57.8 & 75.8 & 96.7 & 99.8 & 0.42 & 252 & 39.7 & optimal \\
+\midrule
+5 & Random (mean of 30) & 21.8 & 48.4 & 66.2 & 74.9 & 94.4 & 99.7 & 0.45 & 386 & 0.0 & -- \\
+5 & Greedy add & 19.0 & 44.1 & 58.9 & 80.9 & 96.4 & 99.8 & 0.44 & 248 & 0.0 & heuristic \\
+5 & p-median & 19.0 & 44.1 & 58.9 & 80.9 & 96.4 & 99.8 & 0.44 & 248 & 1.3 & optimal \\
+5 & MCLP 60 min & 20.3 & 44.6 & 56.2 & 76.4 & 97.6 & 99.8 & 0.42 & 252 & 0.2 & optimal \\
+5 & Equity-CVaR & 19.3 & 42.3 & 56.0 & 79.7 & 97.4 & 99.8 & 0.42 & 248 & 145.2 & optimal \\
+\midrule
+10 & Random (mean of 30) & 21.2 & 47.2 & 64.4 & 76.2 & 94.9 & 99.8 & 0.44 & 336 & 0.0 & -- \\
+10 & Greedy add & 17.2 & 37.3 & 52.5 & 85.5 & 97.9 & 99.9 & 0.42 & 194 & 0.0 & heuristic \\
+10 & p-median & 17.2 & 37.3 & 52.5 & 85.5 & 97.9 & 99.9 & 0.42 & 194 & 0.9 & optimal \\
+10 & MCLP 60 min & 19.3 & 41.5 & 52.9 & 79.6 & 98.5 & 99.8 & 0.41 & 252 & 0.1 & optimal \\
+10 & Equity-CVaR & 17.7 & 36.2 & 50.9 & 84.0 & 98.0 & 99.9 & 0.41 & 195 & 300.1 & feasible, gap 1.49\% \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig08.jpg}
+\end{adjustwidth}
+\caption{Mean travel time, CVaR$_{90}$ and 60-minute coverage by method and number of added units; dotted line: existing network.\label{fig:methods}}
+\end{figure}
+
+\textbf{Location models.} Five randomly placed sites change little (mean 21.9 minutes, CVaR$_{90}$ 66.2; Table~\ref{tab:methods}, Figure~\ref{fig:methods}). Five p-median sites, which greedy addition also finds, lower the mean to 19.0 minutes and CVaR$_{90}$ to 58.9 minutes. MCLP-60 reaches a lower tail (56.2 minutes) at a cost of 1.3 minutes of mean time and 4.5 points of 30-minute coverage. Equity-CVaR reaches the same tail as MCLP-60 (56.0 minutes) while keeping the mean close to p-median (19.3 minutes) and 30-minute coverage at 79.7\%. At $p = 3$ Equity-CVaR and MCLP-60 give almost the same result (CVaR$_{90}$ 57.8 and 58.4 minutes, means 20.8 and 20.8). At $p = 10$ Equity-CVaR gives the lowest tail (50.9 minutes, against 52.5 for p-median and 52.9 for MCLP-60) with a mean only 0.6 minutes above p-median, while MCLP-60 is 2.1 minutes worse on the mean. About 250 births stay more than two hours from any facility under every method, because no candidate site is closer to them. p-median and MCLP solve to optimality within about one second. Equity-CVaR solves to optimality in 40 and 145 seconds for $p = 3$ and $p = 5$; for $p = 10$ it stops at the 300-second limit with a feasible solution and a relative gap of 1.49\%. Solver times vary between runs; Tables~\ref{tab:methods} and \ref{tab:ablation} report the same run. The five Equity-CVaR sites lie in Nookat (Osh oblast), Kadamjay and Leilek (Batken), and Toktogul (Jalal-Abad), and on the north shore of Lake Issyk-Kul (Issyk Kul district); the Nookat site serves the most births (about 5,700 a year). Two of them follow from the proxy: the Nookat site replaces a proxy that sits in Kyzyl-Kiya, and the Issyk-Kul site one that sits in Balykchy. Re-optimised on the MHIF-located providers, Equity-CVaR keeps one of the five sites (Kulundu in Leilek) and again places one in Nookat district; the other three move to Nooken, Suzak and Aksy in Jalal-Abad, and CVaR$_{90}$ falls to 53.0 minutes (Table S20). Batken, Nookat and the districts around Jalal-Abad are therefore the stable priorities, while the exact sites depend on where the district facilities really are. With Natural Earth roads the model also selects a site at Sokuluk near Bishkek, an artefact of the missing local roads there; with OSM roads that site is not selected.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig09.jpg}
+\end{adjustwidth}
+\caption{Travel time before and after adding five sites selected by the Equity-CVaR model (stars).\label{fig:beforeafter}}
+\end{figure}
+
+\begin{table}[H]
+\caption{Ablation of the Equity-CVaR model ($p$ = 5).\label{tab:ablation}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.67cm}>{\raggedleft\arraybackslash}p{1.15cm}>{\raggedleft\arraybackslash}p{1.15cm}>{\raggedleft\arraybackslash}p{1.35cm}>{\raggedleft\arraybackslash}p{1.67cm}>{\raggedleft\arraybackslash}p{1.87cm}>{\raggedleft\arraybackslash}p{1.56cm}@{}}
+\toprule
+\textbf{Variant} & \textbf{Mean} & \textbf{P90} & \textbf{CVaR$_{90}$} & \textbf{$\le$60 min, \%} & \textbf{Births > 120 min} & \textbf{Runtime, s} \\
+\midrule
+Full model ($\lambda$ = 0.5, $\alpha$ = 0.9, network, birth weights) & 19.3 & 42.3 & 56.0 & 97.4 & 248 & 145.2 \\
+Without CVaR term ($\lambda$ = 0, p-median) & 19.0 & 44.1 & 58.9 & 96.4 & 248 & 0.9 \\
+Without mean term ($\lambda$ = 1, pure CVaR) & 20.0 & 44.0 & 55.9 & 97.6 & 252 & 300.1 \\
+Straight line × circuity instead of network & 19.4 & 42.5 & 56.0 & 97.4 & 248 & 132.9 \\
+Uniform weights instead of births & 21.6 & 48.0 & 63.5 & 94.7 & 167 & 33.5 \\
+$\alpha$ = 0.8 & 19.3 & 42.5 & 56.1 & 97.4 & 248 & 56.9 \\
+$\alpha$ = 0.95 & 19.3 & 42.3 & 56.0 & 97.4 & 248 & 276.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize All variants solved to proven optimality except pure CVaR ($\lambda$ = 1) (feasible, gap 1.59\%), which stopped at the 300-second limit. All variants are evaluated with network travel times and birth weights.}
+\end{adjustwidth}
+\end{table}
+
+Without the CVaR term the model returns the p-median solution (CVaR$_{90}$ 58.9; Table~\ref{tab:ablation}). Uniform weights for demand blocks give the worst tail (63.5 minutes). With the OSM network, straight-line distance times circuity selects sites of almost the same quality (CVaR$_{90}$ 56.0), so the network matters for evaluating access but little for this choice of sites. $\lambda = 1$, $\alpha = 0.8$ and $\alpha = 0.95$ give nearly the same tail as the full model (55.9–56.1 minutes); the pure CVaR model ($\lambda = 1$) stopped at the time limit with a gap of 1.4\% and a mean 0.7 minutes higher. The result depends on birth weights more than on the exact $\lambda$ or $\alpha$.
+
+Under 30 Monte-Carlo draws of travel speed, CVaR$_{90}$ of the existing network ranges from 66.6 to 71.8 minutes (5th–95th percentile; Figure S21). Equity-CVaR has a lower tail than p-median and greedy in all 30 draws (by 2.5–3.6 minutes, mean 2.9). Against MCLP-60 it has a lower tail in 25 of 30 draws, by $-0.2$ to 1.2 minutes, and a lower mean time in all 30.
+
+\textbf{Winter.} With slower winter roads, the mean travel time on the existing network rises from 22.4 to 38.5 minutes and CVaR$_{90}$ from 68.4 to 113.1 minutes (Table S21). Births beyond two hours rise about tenfold, from 416 to 4,369 a year, and births beyond three hours from 18 to 706. Closing the edges above 2,500 m cuts 3,624 births off from every facility and leaves 3,910 beyond three hours. Batken, Issyk-Kul, Naryn and Jalal-Abad lose most: a third or more of their births are beyond 60 minutes in winter (Table S22). The five summer Equity-CVaR sites give a winter CVaR$_{90}$ of 94.1 minutes, against 94.3 for the MCLP-60 sites and 97.9 for the p-median sites (Table S23). Re-optimised for winter, Equity-CVaR keeps four of its five sites and the same tail, whereas MCLP-60 chooses sites that maximise 60-minute coverage and leaves the tail worse (105.6 minutes) with 3,642 births beyond two hours, against 1,359 for Equity-CVaR. The equity objective is therefore most useful in the harsher season, when coverage within a threshold and the longest journeys diverge.
+
+
+\section{Discussion}\label{sec:discussion}
+
+\begin{table}[H]
+\caption{Synthesis: hypotheses and evidence across analyses.\label{tab:synthesis}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.14cm}>{\raggedright\arraybackslash}p{9.21cm}>{\raggedright\arraybackslash}p{3.92cm}@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Evidence (section)} & \textbf{Verdict} \\
+\midrule
+H1: too few facilities & Facility births 100\%; maternity beds flat while registered deaths fell; hospital density not associated with oblast MMR ($\rho$ = 0.61, opposite sign) (Sections~ef{sec:r-cov}, ef{sec:r-ineq}) & Not supported in its simple form \\
+H2: distance to care & With hospitals inside Kyrgyzstan, no access measure associated with oblast MMR after Holm correction: distance to a hospital site $\rho$ = 0.64, road travel time to the district facility $\rho$ = 0.21; $\rho$ = 0.96 only when 12 hospitals across the border are counted; no matching IMR pattern; two oblasts above the 95\% funnel limit (not after Holm); 20.5\% of women > 10 km; 0.3\% of births > 2 h by road in summer, about 3\% in winter (Sections~ef{sec:r-ineq}, ef{sec:r-loc}) & Not supported at oblast level; access gaps remain for planning \\
+H3: quality of care & Not measured in this study; published evaluations document quality gaps in Kyrgyz hospitals (Section~ef{sec:rw-kgz}) & External evidence only; no conclusion drawn \\
+H4: staff and money & Fewest physicians and fourth-lowest spending in Central Asia; NMR correlates with spending and income, not with beds, across 51 countries; NMR close to what income predicts (Section~ef{sec:r-cov}; Supplementary Section S1) & Supported as an association \\
+Social determinants & ANC4+ and NMR gradients by wealth and residence with wide intervals (Section~ef{sec:r-ineq}) & Partial \\
+Equity objective & $p$ = 5: CVaR$_{90}$ 56.0 vs 58.9 min for p-median and 56.2 min for MCLP-60, mean 19.3 vs 20.3 min for MCLP-60; lowest tail at $p$ = 10; lower tail than p-median in 30 of 30 speed draws; winter: 1,359 vs 3,642 births > 2 h for re-optimised MCLP-60; depends on the demand layer and the facility proxy (Section~ef{sec:r-loc}) & Supported against p-median; similar to MCLP-60 in summer, better in winter \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+The evidence is consistent across levels on two points and negative or uncertain on the others (Table~\ref{tab:synthesis}). First, the simplest form of H1 is not supported. Coverage indicators are saturated, maternity beds stayed flat while registered deaths fell, and hospital density is not associated with oblast maternal mortality (the sign is reversed). Naryn has the most hospital sites per woman and still a high registered MMR. Second, H4 is supported as an association: Kyrgyzstan has the fewest physicians and the fourth-lowest health spending of the five countries, NMR correlates with spending and income across 51 countries far more than with beds, and its NMR is close to what its income and spending predict (Supplementary Materials).
+
+Third, H2 is not supported by the oblast data. With hospitals inside Kyrgyzstan only, neither straight-line distance to a hospital ($\rho = 0.64$) nor road travel time to the district birth facility ($\rho = 0.21$) is significantly associated with registered maternal mortality, and no access measure survives the Holm correction. A strong association ($\rho = 0.96$) appears only when hospitals across the Uzbek and Tajik borders are counted, which lowers Batken's distance; the facility definition alone produces it. Batken has the longest road journeys but a below-average registered MMR, while Talas, Issyk-Kul and Naryn have moderate road times and the highest MMRs. Where straight-line distance does rank these oblasts, it may mark their general remoteness and deprivation (poverty, staffing, weather, smaller and less experienced units) rather than the obstetric journey itself. Under-registration that differs between oblasts, registration by place of occurrence and seven units leave room for an effect that these data cannot detect. On the road network about 0.3\% of births are more than two hours from their district facility in summer and about 3\% in winter, concentrated in Batken and the mountain districts. Long journeys are a known cause of the second delay \cite{thaddeus1994} and distance to a facility is associated with child mortality in other countries \cite{karra2017}, so the access gaps matter for planning even though our oblast data cannot show that distance causes maternal deaths in Kyrgyzstan.
+
+Quality of care (H3) was not measured here and therefore cannot carry a conclusion of this study. The published evaluations of Kyrgyz hospitals \cite{zholdosheva2026,lomauri2025} and the Countdown case study \cite{kamali2021} document quality gaps inside facilities that women already reach, which is compatible with near-universal facility births and persistent mortality. We cite this as external evidence that a study of distance alone cannot exclude.
+
+Methodologically, three results matter for similar studies. First, the road layer decides the quality of the travel-time model: with Natural Earth major roads the calibrated error is 11 minutes, an artefact site appears near Bishkek and a large border effect appears in Batken, none of which occur with OpenStreetMap roads (error 5 minutes). Second, the facility layer decides the access result: counting the foreign hospitals in the OSM extract creates the strongest correlation, and a check against the MHIF list shows that the proxy puts 13 of 41 district facilities in another settlement, which lengthens the tail of the travel-time distribution. Third, the demand layer changes both the access figures and the selected sites. Checks of this kind should precede any facility recommendation.
+
+\textbf{When is the equity objective worth its runtime?} MCLP-60 solves in a fraction of a second, Equity-CVaR in 40–145 seconds, or up to the time limit for $p = 10$. In summer at $p = 5$ the two give almost the same tail (56.2 and 56.0 minutes), and the choice between them matters little for the worst-off births; Equity-CVaR is better on the mean (19.3 against 20.3 minutes) and 30-minute coverage because its mean term keeps sites near more births. The CVaR objective gains where the tail lies beyond the coverage threshold. At $p = 10$ it gives the lowest tail with almost the p-median mean, and in winter, when many births are far beyond 60 minutes, MCLP-60 re-optimised for winter leaves 3,642 births beyond two hours against 1,359 for Equity-CVaR. Across the 30 speed draws Equity-CVaR always has a lower tail than p-median and has a lower tail than MCLP-60 in 25 of 30 draws, though by at most 1.2 minutes. A planner who works with summer travel times and a 60-minute target can use MCLP; one who must protect the longest journeys across seasons or under uncertain speeds gains from the CVaR objective, and the extra minutes of computing are negligible for a decision of this kind.
+
+\textbf{Policy implication.} The access analysis supports targeted measures rather than more units everywhere: a small number of capable units, or upgrades of existing district facilities, in the remote districts of Batken, Jalal-Abad, Issyk-Kul and the mountain belt, together with maternity waiting homes before winter, obstetric transport and staff retention, chosen with an objective that protects the longest journeys. A mother–newborn registry by place of residence, as recommended by the Countdown study \cite{kamali2021}, would allow outcomes to be counted where women live and would make a direct test possible.
+
+\subsection{Limitations}\label{sec:limitations}
+
+\begin{itemize}
+\item \textbf{Data levels.} WHO and World Bank indicators are modelled national estimates and are used only for country comparison. District results describe population, roads and mapped facilities; no maternal-health outcome is measured by district.
+\item \textbf{Small samples and ecological design.} Oblast analyses have seven units and 10–33 maternal deaths per oblast; the urban-share adjustment removes one confounder but not poverty or referral patterns. Correlations are associations.
+\item \textbf{Registration.} stat.kg registers deaths by place of occurrence and births showed a registration break in 2023. Merging cities with their oblasts reduces, but does not remove, referral bias. The registered national MMR (24.9 per 100,000; 15.7–33.3 by year) is far below the modelled estimate of 42, so maternal deaths are probably under-registered; if under-registration differs between oblasts, it could bias the oblast ranking in either direction. Modelled demand counts births by mother's residence, whereas registered births count place of occurrence, and the two differ (Naryn 4,734 modelled births in 2022 against about 6,000 registered a year in 2021–2024; Chui with Bishkek 47,336 against about 40,800).
+\item \textbf{Facilities.} OpenStreetMap records location, not capability; cleaning by name and merging within 500 m cannot confirm that a site provides delivery care, and the 32 maternity tags are a lower bound. The district-hospital proxy assumes one territorial hospital per district at its largest settlement; the MHIF list places 13 of 41 district providers in another settlement, and with the MHIF locations the tail of the travel-time distribution is shorter (CVaR$_{90}$ 61.3 against 68.4 minutes). The MHIF list does not say which providers run a maternity department, so neither the proxy nor the MHIF locations are a list of delivery units.
+\item \textbf{Travel time.} The network uses OpenStreetMap main roads with link edges for unmapped local roads, calibrated against OSRM (test error 5 minutes); OSRM itself assumes free-flow driving, and access to a vehicle is not modelled. Roads outside the border change Batken's mean by less than one minute. The winter scenario uses a 10 arc-minute terrain grid that under-states pass heights and assumed speed reductions, not observed closures, so it shows the direction and rough size of the winter effect. The location results show method and direction, not a facility plan.
+\item \textbf{Optimisation.} One Equity-CVaR model ($p = 10$) stopped at the 300-second limit with a relative gap of 1.49\%; all other location models are proven optimal. The CVaR linearisation is a known technique.
+\item \textbf{Survey age.} The most recent machine-readable sub-national survey is the 2012 DHS.
+\end{itemize}
+
+\section{Conclusions}\label{sec:conclusions}
+
+Using open data kept separate by country, oblast and district level, this study finds no support for the view that Kyrgyzstan's maternal and newborn health gap reflects a shortage of maternity facilities, and no clear oblast-level association between access and registered maternal mortality once hospitals across the border are excluded. Thin staffing and financing are associated with outcomes across countries, and published evaluations point to quality of care inside facilities. A travel-time model on OpenStreetMap roads, calibrated against routing, shows that about 0.3\% of births are more than two hours from their district facility in summer and about 3\% in winter, mostly in Batken, Issyk-Kul and the mountain districts. An equity-aware location model matches maximal covering on the summer tail at a lower mean time and protects the longest journeys better in winter. Before such results inform planning, the proxy facilities should be replaced with Ministry of Health data on which units provide emergency obstetric care, and winter travel should be measured rather than assumed.
+
+\vspace{6pt}
+
+\supplementary{The following supporting information can be downloaded at the website of this paper: Supplementary Materials (PDF) with Section S1 (country-level prediction benchmark and spatial dependence: methods and results), Figures S1–S22 and Tables S1–S24. Figure S1: Six national indicators for Central Asia and NMR annual rate of reduction; Figure S2: Between-country inequality and country maps; Figure S3: Piecewise trends with one breakpoint; Figure S4: $\beta$- and $\sigma$-convergence; Figure S5: Facility births and skilled attendance; Figure S6: Correlation matrix, 51 countries; Figure S7: Positive deviance against income and health spending; Figure S8: Registered infant and neonatal mortality by oblast; Figure S9: Oblast trends and births; Figure S10: WorldPop women 15–49 and OSM facilities and roads; Figure S11: District access indicators; Figure S12: Concentration of distance and distance bands by oblast; Figure S13: District LISA clusters of distance; Figure S14: District access typology; Figure S15: DHS 2012 inequalities; Figure S16: Temporal and leave-country-out predictions; Figure S17: SHAP values (all-years model); Figure S18: Local explanation for Kyrgyzstan 2023; Figure S19: Moran's $I$ and LISA of log NMR; Figure S20: Spatial machine-learning variants; Figure S21: Monte-Carlo travel-speed uncertainty; Figure S22: RMSE by model and validation design. Tables S1–S5: data quality; Table S6: WHO GHO indicators; Tables S7–S9: prediction panel, validation designs, Central Asian errors; Table S10: graphs and Moran's $I$; Table S11: spatial econometrics; Table S12: spatial machine learning; Table S13: bootstrap of RMSE differences; Table S14: travel-time calibration grid; Table S15: descriptive statistics, Central Asia; Table S16: districts flagged by the two facility definitions; Table S17: RMSE of NMR predictions; Table S18: travel time with and without roads outside Kyrgyzstan; Table S19: check of the proxy against the MHIF provider list; Table S20: travel time with MHIF-located providers; Tables S21–S23: winter scenario; Table S24: distance with and without hospitals outside Kyrgyzstan.}
+
+\authorcontributions{Conceptualization, K.k.J. and M.S.G.; methodology, K.k.J. and N.A.; software, K.k.J. and N.A.; validation, A.A. and R.M.; formal analysis, N.A. (prediction and spatial models, Supplementary Materials) and K.k.J. (accessibility and location models); investigation, A.A. (literature review and oblast statistics) and R.M. (OpenStreetMap, WorldPop and road data); data curation, A.A. and R.M.; writing---original draft preparation, K.k.J., A.A. and R.M.; writing---review and editing, N.A. and M.S.G.; visualization, N.A. and R.M.; supervision, M.S.G.; project administration, K.k.J. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Not applicable. The study uses only publicly available, aggregated and anonymised statistics.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{All data come from open sources (WHO Global Health Observatory, World Bank World Development Indicators, National Statistical Committee of the Kyrgyz Republic, Mandatory Health Insurance Fund, DHS Program, WorldPop, geoBoundaries, OpenStreetMap, Natural Earth, ETOPO1 and GeoNames). The processed data, the OSRM validation sample, the cleaned hospital sites and the executable notebook that produces every table and figure are openly available at \url{https://github.com/kiyalbekkyzy/mnch-access-kyrgyzstan}; the version used for this article is archived at Zenodo, [DOI will be added after the Zenodo release].}
+
+\acknowledgments{The authors thank Ala-Too International University for supporting this student research. During the preparation of this manuscript, the authors used Claude Opus 5.5 (Anthropic) for drafting and editing text, preparing figures and writing analysis code. The authors have reviewed and edited the output and take full responsibility for the content of this publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:
+\\
+
+\noindent
+\begin{tabular}{@{}ll}
+ANC & Antenatal care\\
+ARR & Annual rate of reduction\\
+CVaR & Conditional value-at-risk\\
+DHS & Demographic and Health Survey\\
+GHO & Global Health Observatory\\
+IMR & Infant mortality rate\\
+LISA & Local indicators of spatial association\\
+MCLP & Maximal covering location problem\\
+MHIF & Mandatory Health Insurance Fund\\
+MMR & Maternal mortality ratio\\
+NMR & Neonatal mortality rate\\
+OSM & OpenStreetMap\\
+OSRM & Open Source Routing Machine\\
+SMR & Standardised mortality ratio\\
+WDI & World Development Indicators\\
+WHO & World Health Organization
+\end{tabular}
+}
+
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section[\appendixname~\thesection]{Dataset with Documentation}\label{app:A}
+
+\begin{table}[H]
+\caption{Documented dataset: files in the replication repository, level and unit, content, source and limitations.\label{tab:appendix}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.39cm}>{\raggedright\arraybackslash}p{2.48cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.48cm}>{\raggedright\arraybackslash}p{2.29cm}@{}}
+\toprule
+\textbf{File} & \textbf{Level, unit} & \textbf{Content} & \textbf{Source} & \textbf{Limitations} \\
+\midrule
+data/\allowbreak{}processed/\allowbreak{}panel\_\allowbreak{}ca5.csv & country-year, 5 countries, 1990–2024 & WDI outcomes, coverage, resources, economy; WHO RMNCH series & World Bank WDI; WHO GHO & modelled national estimates \\
+data/\allowbreak{}processed/\allowbreak{}panel\_\allowbreak{}extended.csv & country-year, 51 countries, 1990–2024 & prediction panel with subregion & World Bank WDI; WHO GHO & sparse workforce and survey series \\
+data/\allowbreak{}processed/\allowbreak{}who\_\allowbreak{}gho\_\allowbreak{}rmnch\_\allowbreak{}wide.csv & country-year, Central Asia & ANC1+, ANC4+, skilled attendance, institutional delivery, NMR, MMR & WHO GHO API & survey years only \\
+data/\allowbreak{}processed/\allowbreak{}kgz\_\allowbreak{}oblast\_\allowbreak{}panel.csv & oblast-year, 2013–2026 & births, population, registered IMR and NMR, crude birth rate & stat.gov.kg & place of occurrence \\
+data/\allowbreak{}raw/\allowbreak{}statkg/\allowbreak{}*.csv & oblast-year, national & maternal deaths 2020–2024, maternity beds & stat.gov.kg & small counts \\
+data/\allowbreak{}raw/\allowbreak{}dhs\_\allowbreak{}kgz2012\_\allowbreak{}disaggregated.csv & survey subgroup & ANC4+, skilled attendance, facility delivery, NMR by region, residence, wealth & DHS Program API & 2012 survey \\
+data/\allowbreak{}processed/\allowbreak{}kgz\_\allowbreak{}district\_\allowbreak{}dataset\_\allowbreak{}2024.csv, .geojson & district (43), 2024 & population, women 15–49, facilities, roads, distance to hospital sites; raw OSM values in *\_\allowbreak{}osm\_\allowbreak{}raw columns & WorldPop; OSM; geoBoundaries & straight-line distance \\
+data/\allowbreak{}processed/\allowbreak{}osm\_\allowbreak{}kgz\_\allowbreak{}hospital\_\allowbreak{}sites.csv & points & 171 hospital sites inside Kyrgyzstan with merged OSM names and the added Kazarman hospital & OSM; GeoNames & site capability unknown \\
+data/\allowbreak{}processed/\allowbreak{}osm\_\allowbreak{}hospital\_\allowbreak{}sites\_\allowbreak{}outside\_\allowbreak{}kgz.csv & points & 12 merged sites outside Kyrgyzstan (sensitivity only) & OSM & not used in the main analysis \\
+data/\allowbreak{}processed/\allowbreak{}kgz\_\allowbreak{}etopo1\_\allowbreak{}10arcmin.npz & 10 arc-minute grid & terrain height for the winter scenario & ETOPO1 (Fatiando a Terra grid) & smoothed relief \\
+data/\allowbreak{}processed/\allowbreak{}kgz\_\allowbreak{}wra\_\allowbreak{}2024\_\allowbreak{}1km.npz & 1 km grid & women 15–49 & WorldPop R2025A & modelled population \\
+data/\allowbreak{}processed/\allowbreak{}osm\_\allowbreak{}kgz\_\allowbreak{}health\_\allowbreak{}facilities.csv, osm\_\allowbreak{}kgz\_\allowbreak{}roads\_\allowbreak{}main.geojson & points, lines & 761 health facilities; 2,196 main-road segments (road graph) & OpenStreetMap 2026-11-22 & no capacity tags; local roads absent \\
+data/\allowbreak{}processed/\allowbreak{}osrm\_\allowbreak{}validation\_\allowbreak{}sample.csv & demand blocks & 600 OSRM driving times to the nearest proxy facility & OSRM demo server, 2026-12-16 & free-flow driving \\
+data/\allowbreak{}processed/\allowbreak{}countries\_\allowbreak{}51.geojson & country polygons & borders and centre points & Natural Earth & simplified geometry \\
+data/\allowbreak{}raw/\allowbreak{}boundaries/\allowbreak{}KGZ-ADM1/\allowbreak{}ADM2.geojson & oblast, district polygons & administrative boundaries & geoBoundaries & -- \\
+data/\allowbreak{}raw/\allowbreak{}naturalearth/\allowbreak{}ne\_\allowbreak{}10m\_\allowbreak{}roads\_\allowbreak{}kgz.geojson & lines & major roads (sensitivity analysis, road-spread demand layer and candidate road points) & Natural Earth 1:10m & major roads only \\
+data/\allowbreak{}raw/\allowbreak{}geonames/\allowbreak{}geonames\_\allowbreak{}kg\_\allowbreak{}pop500.csv & points & 111 settlements of at least 500 people & GeoNames & small villages absent \\
+code/\allowbreak{}prepare\_\allowbreak{}hospital\_\allowbreak{}sites.py & script & builds hospital sites and refreshes district metrics & this study & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+The notebook writes all other tables to \texttt{results/} and all figures to \texttt{figures/}.
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\begin{thebibliography}{999}
+\bibitem{kamali2021}
+Kamali, M.; Wright, J.E.; Akseer, N.; Tasic, H.; Conway, K.; Brar, S.; Imanalieva, C.; Maritz, G.; Rizvi, A.; Stanbekov, B.; et al. Trends and determinants of newborn mortality in Kyrgyzstan: A Countdown country case study. \emph{Lancet Glob. Health} \textbf{2021}, \emph{9}, e352--e360. \url{https://doi.org/10.1016/S2214-109X(20)30460-5}
+
+\bibitem{isabekova2025}
+Isabekova-Landau, G. Geographic Access to Healthcare in the Kyrgyz Republic: Locations of Healthcare Facilities Across the Country (Data from 2023 and 2024), version 1.0; Discuss Data: Bremen and G\"ottingen, Germany, 2025. \url{https://doi.org/10.48320/46174381-1660-4354-A3A5-0935F4583DEE}
+
+\bibitem{emilsson2026}
+Emilsson, J. Global maps of travel time to emergency and tertiary hospitals. arXiv 2026, arXiv:2609.12696. \url{https://arxiv.org/abs/2609.12696}
+
+\bibitem{zholdosheva2026}
+Zholdosheva, I.; Nazhimidinova, G.; Akmatova, B.; Allakhveranova, R.; Tilenbaeva, N.; Weber, M.W.; Jullien, S. Quality of medical services provided to mothers, newborns and children at the hospital level in the Kyrgyz Republic. \emph{J. Glob. Health} \textbf{2026}, \emph{16}, 04109. \url{https://doi.org/10.7189/jogh.16.04109}
+
+\bibitem{lomauri2025}
+Lomauri, K.; Caraus, T.; Stepanova, I.; et al. A systematic, standards-based, participatory assessment of a continuous quality improvement project in Kyrgyzstan and Tajikistan: Results for neonatal care. \emph{J. Glob. Health} \textbf{2025}, \emph{15}, 04162. \url{https://doi.org/10.7189/jogh.15.04162}
+
+\bibitem{moldoisaeva2022}
+Moldoisaeva, S.; Kaliev, M.; Sydykova, A.; Muratalieva, E.; Ismailov, M.; Madureira Lima, J.; Rechel, B. Kyrgyzstan: Health System Review. \emph{Health Syst. Transit.} \textbf{2022}, \emph{24}(3).
+
+\bibitem{rechel2024}
+Rechel, B.; Moldoisaeva, S.; Shriwise, A. \emph{Health Systems in Action: Kyrgyzstan, 2024}; European Observatory on Health Systems and Policies: Copenhagen, Denmark, 2024.
+
+\bibitem{kruk2018}
+Kruk, M.E.; Gage, A.D.; Arsenault, C.; et al. High-quality health systems in the Sustainable Development Goals era: Time for a revolution. \emph{Lancet Glob. Health} \textbf{2018}, \emph{6}, e1196--e1252. \url{https://doi.org/10.1016/S2214-109X(18)30386-3}
+
+\bibitem{thaddeus1994}
+Thaddeus, S.; Maine, D. Too far to walk: Maternal mortality in context. \emph{Soc. Sci. Med.} \textbf{1994}, \emph{38}, 1091--1110. \url{https://doi.org/10.1016/0277-9536(94)90226-7}
+
+\bibitem{gabrysch2009}
+Gabrysch, S.; Campbell, O.M.R. Still too far to walk: Literature review of the determinants of delivery service use. \emph{BMC Pregnancy Childbirth} \textbf{2009}, \emph{9}, 34. \url{https://doi.org/10.1186/1471-2393-9-34}
+
+\bibitem{karra2017}
+Karra, M.; Fink, G.; Canning, D. Facility distance and child mortality: A multi-country study of health facility access, service utilization, and child health outcomes. \emph{Int. J. Epidemiol.} \textbf{2017}, \emph{46}, 817--826. \url{https://doi.org/10.1093/ije/dyw062}
+
+\bibitem{ravelli2011}
+Ravelli, A.C.J.; Jager, K.J.; de Groot, M.H.; Erwich, J.J.H.M.; Rijninks-van Driel, G.C.; Tromp, M.; Eskes, M.; Abu-Hanna, A.; Mol, B.W.J. Travel time from home to hospital and adverse perinatal outcomes in women at term in the Netherlands. \emph{BJOG} \textbf{2011}, \emph{118}, 457--465. \url{https://doi.org/10.1111/j.1471-0528.2010.02816.x}
+
+\bibitem{lasswell2010}
+Lasswell, S.M.; Barfield, W.D.; Rochat, R.W.; Blackmon, L. Perinatal regionalization for very low-birth-weight and very preterm infants: A meta-analysis. \emph{JAMA} \textbf{2010}, \emph{304}, 992--1000. \url{https://doi.org/10.1001/jama.2010.1226}
+
+\bibitem{weiss2020}
+Weiss, D.J.; Nelson, A.; Vargas-Ruiz, C.A.; et al. Global maps of travel time to healthcare facilities. \emph{Nat. Med.} \textbf{2020}, \emph{26}, 1835--1838. \url{https://doi.org/10.1038/s41591-020-1059-1}
+
+\bibitem{ouma2018}
+Ouma, P.O.; Maina, J.; Thuranira, P.N.; Macharia, P.M.; Alegana, V.A.; English, M.; Okiro, E.A.; Snow, R.W. Access to emergency hospital care provided by the public sector in sub-Saharan Africa in 2015: A geocoded inventory and spatial analysis. \emph{Lancet Glob. Health} \textbf{2018}, \emph{6}, e342--e350. \url{https://doi.org/10.1016/S2214-109X(17)30488-6}
+
+\bibitem{macharia2024}
+Macharia, P.M.; Wong, K.L.M.; Be\v{n}ov\'a, L.; Wang, J.; Makanga, P.T.; Ray, N.; Banke-Thomas, A. Measuring geographic access to emergency obstetric care: A comparison of travel time estimates modelled using Google Maps Directions API and AccessMod in three Nigerian conurbations. \emph{Geospat. Health} \textbf{2024}, \emph{19}, 1266. \url{https://doi.org/10.4081/gh.2024.1266}
+
+\bibitem{bankethomas2024}
+Banke-Thomas, A.; Wong, K.L.M.; Olubodun, T.; Macharia, P.M.; Sundararajan, N.; Shah, Y.; Prasad, G.; Kansal, M.; Vispute, S.; Shekel, T.; et al. Geographical accessibility to functional emergency obstetric care facilities in urban Nigeria using closer-to-reality travel time estimates: A population-based spatial analysis. \emph{Lancet Glob. Health} \textbf{2024}, \emph{12}, e848--e858. \url{https://doi.org/10.1016/S2214-109X(24)00045-7}
+
+\bibitem{bankethomas2021}
+Banke-Thomas, A.; Wong, K.L.M.; Collins, L.; Olaniran, A.; Balogun, M.; Wright, O.; et al. An assessment of geographical access and factors influencing travel time to emergency obstetric care in the urban state of Lagos, Nigeria. \emph{Health Policy Plan.} \textbf{2021}, \emph{36}, 1384--1396. \url{https://doi.org/10.1093/heapol/czab099}
+
+\bibitem{sy2024}
+Sy, Z.; Guigoz, Y.; Brun, M.; Tossou Boco, T.; Vodungbo, V.; Lawal\'e, T.; Soude, T.; Agbigbi, Y.; Ray, N. Optimization of the emergency obstetric and neonatal care network in Benin through expert-based sub-national prioritizations. \emph{Front. Glob. Womens Health} \textbf{2024}, \emph{5}, 1265729. \url{https://doi.org/10.3389/fgwh.2024.1265729}
+
+\bibitem{roberts2017}
+Roberts, D.R.; Bahn, V.; Ciuti, S.; et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. \emph{Ecography} \textbf{2017}, \emph{40}, 913--929. \url{https://doi.org/10.1111/ecog.02881}
+
+\bibitem{ploton2020}
+Ploton, P.; Mortier, F.; R\'ejou-M\'echain, M.; et al. Spatial validation reveals poor predictive performance of large-scale ecological mapping models. \emph{Nat. Commun.} \textbf{2020}, \emph{11}, 4540. \url{https://doi.org/10.1038/s41467-020-18321-y}
+
+\bibitem{rolf2023}
+Rolf, E. Evaluation challenges for geospatial ML. In Proceedings of the ICLR 2023 Workshop on Machine Learning for Remote Sensing, Kigali, Rwanda, 5 May 2023; arXiv:2303.18087. \url{https://doi.org/10.48550/arXiv.2303.18087}
+
+\bibitem{meyer2018}
+Meyer, H.; Reudenbach, C.; Hengl, T.; Katurji, M.; Nauss, T. Improving performance of spatio-temporal machine learning models using forward feature selection and target-oriented validation. \emph{Environ. Model. Softw.} \textbf{2018}, \emph{101}, 1--9. \url{https://doi.org/10.1016/j.envsoft.2017.12.001}
+
+\bibitem{wang2023}
+Wang, Y.; Khodadadzadeh, M.; Zurita-Milla, R. Spatial+: A new cross-validation method to evaluate geospatial machine learning models. \emph{Int. J. Appl. Earth Obs. Geoinf.} \textbf{2023}, \emph{121}, 103364. \url{https://doi.org/10.1016/j.jag.2023.103364}
+
+\bibitem{kaufman2012}
+Kaufman, S.; Rosset, S.; Perlich, C.; Stitelman, O. Leakage in data mining: Formulation, detection, and avoidance. \emph{ACM Trans. Knowl. Discov. Data} \textbf{2012}, \emph{6}, 15. \url{https://doi.org/10.1145/2382577.2382579}
+
+\bibitem{breiman2001}
+Breiman, L. Random forests. \emph{Mach. Learn.} \textbf{2001}, \emph{45}, 5--32. \url{https://doi.org/10.1023/A:1010933404324}
+
+\bibitem{chen2016}
+Chen, T.; Guestrin, C. XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, San Francisco, CA, USA, 13--17 August 2016; pp. 785--794. \url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem{lundberg2017}
+Lundberg, S.M.; Lee, S.-I. A unified approach to interpreting model predictions. In \emph{Advances in Neural Information Processing Systems 30 (NIPS 2017)}; Curran Associates: Red Hook, NY, USA, 2017; pp. 4765--4774.
+
+\bibitem{li2022}
+Li, Z. Extracting spatial effects from machine learning model using local interpretation method: An example of SHAP and XGBoost. \emph{Comput. Environ. Urban Syst.} \textbf{2022}, \emph{96}, 101845. \url{https://doi.org/10.1016/j.compenvurbsys.2022.101845}
+
+\bibitem{anselin1995}
+Anselin, L. Local indicators of spatial association---LISA. \emph{Geogr. Anal.} \textbf{1995}, \emph{27}, 93--115. \url{https://doi.org/10.1111/j.1538-4632.1995.tb00338.x}
+
+\bibitem{hakimi1964}
+Hakimi, S.L. Optimum locations of switching centers and the absolute centers and medians of a graph. \emph{Oper. Res.} \textbf{1964}, \emph{12}, 450--459. \url{https://doi.org/10.1287/opre.12.3.450}
+
+\bibitem{church1974}
+Church, R.; ReVelle, C. The maximal covering location problem. \emph{Pap. Reg. Sci. Assoc.} \textbf{1974}, \emph{32}, 101--118. \url{https://doi.org/10.1007/BF01942293}
+
+\bibitem{marsh1994}
+Marsh, M.T.; Schilling, D.A. Equity measurement in facility location analysis: A review and framework. \emph{Eur. J. Oper. Res.} \textbf{1994}, \emph{74}, 1--17. \url{https://doi.org/10.1016/0377-2217(94)90200-3}
+
+\bibitem{rockafellar2000}
+Rockafellar, R.T.; Uryasev, S. Optimization of conditional value-at-risk. \emph{J. Risk} \textbf{2000}, \emph{2}, 21--41. \url{https://doi.org/10.21314/JOR.2000.038}
+
+\bibitem{whogho}
+World Health Organization. Global Health Observatory Data Repository (OData API). Available online: \url{https://www.who.int/data/gho} (accessed on 22 November 2026).
+
+\bibitem{wdi}
+World Bank. World Development Indicators. Available online: \url{https://databank.worldbank.org/source/world-development-indicators} (accessed on 22 November 2026).
+
+\bibitem{statkg}
+National Statistical Committee of the Kyrgyz Republic. Open data: population, births, deaths and health care by region. Available online: \url{https://stat.gov.kg} (accessed on 22 November 2026).
+
+\bibitem{tatem2017}
+Tatem, A.J. WorldPop, open data for spatial demography. \emph{Sci. Data} \textbf{2017}, \emph{4}, 170004. \url{https://doi.org/10.1038/sdata.2017.4}
+
+\bibitem{osm}
+OpenStreetMap contributors. OpenStreetMap data for Kyrgyzstan (Geofabrik extract of 22 November 2026). Available online: \url{https://www.openstreetmap.org} (accessed on 22 November 2026).
+
+\bibitem{runfola2020}
+Runfola, D.; Anderson, A.; Baier, H.; et al. geoBoundaries: A global database of political administrative boundaries. \emph{PLoS ONE} \textbf{2020}, \emph{15}, e0231866. \url{https://doi.org/10.1371/journal.pone.0231866}
+
+\bibitem{mhif2023}
+Mandatory Health Insurance Fund under the Ministry of Health of the Kyrgyz Republic. List of health organisations contracted in 2023. Available online: \url{https://foms.kg/perechen-oz} (accessed on 18 December 2026).
+
+\bibitem{dhs2012}
+National Statistical Committee of the Kyrgyz Republic; Ministry of Health; ICF International. \emph{Kyrgyz Republic Demographic and Health Survey 2012}; NSC, MOH and ICF International: Bishkek, Kyrgyzstan; Calverton, MD, USA, 2013.
+
+\bibitem{amante2009}
+Amante, C.; Eakins, B.W. \emph{ETOPO1 1 Arc-Minute Global Relief Model: Procedures, Data Sources and Analysis}; NOAA Technical Memorandum NESDIS NGDC-24; National Geophysical Data Center: Boulder, CO, USA, 2009. \url{https://doi.org/10.7289/V5C8276M}
+
+\bibitem{naturalearth}
+Natural Earth. Free vector and raster map data at 1:10m, 1:50m and 1:110m scales. Available online: \url{https://www.naturalearthdata.com} (accessed on 22 November 2026).
+
+\bibitem{geonames}
+GeoNames. Geographical database, country file KG. Available online: \url{https://www.geonames.org} (accessed on 22 November 2026).
+
+\bibitem{luxen2011}
+Luxen, D.; Vetter, C. Real-time routing with OpenStreetMap data. In Proceedings of the 19th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems, Chicago, IL, USA, 1--4 November 2011; pp. 513--516. \url{https://doi.org/10.1145/2093973.2094062}
+
+\bibitem{holm1979}
+Holm, S. A simple sequentially rejective multiple test procedure. \emph{Scand. J. Stat.} \textbf{1979}, \emph{6}, 65--70.
+\end{thebibliography}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}
