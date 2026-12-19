@@ -1,5 +1,7 @@
 # Geographic access to hospital care and maternal and newborn health in Kyrgyzstan
 
+**Archived version:** Zenodo, https://doi.org/10.5281/zenodo.25426443 (v1.0.0). Cite all versions with https://doi.org/10.5281/zenodo.25426442.
+
 Code and data for the article *Geographic Access to Hospital Care and Maternal and Newborn Health in Kyrgyzstan: An Open-Data Analysis with Equity-Aware Facility Location* by Kiyalbek kyzy Jasmina, Nazima Amatova, Aiganysh Abdukaarova, Risolat Madaminova and Mekia Shigute Gaso (Computer Science Department, Faculty of Engineering and Informatics, Ala-Too International University, Bishkek).
 
 ## Contents
