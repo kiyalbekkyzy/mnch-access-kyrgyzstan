@@ -1,0 +1,4 @@
+variable,Gini (women-weighted),CV,P90/P10
+hospitals_per_100k_wra,0.27,0.69,5.05
+road_density_main_km_per_100km2,0.67,2.36,4.77
+wra_mean_dist_hospital_km,0.37,0.62,3.96

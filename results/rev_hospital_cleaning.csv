@@ -1,0 +1,8 @@
+step,n
+objects tagged hospital,293
+excluded by name (primary care / non-inpatient),41
+kept points,252
+sites after 500 m merge,182
+removed: sites outside Kyrgyzstan (12 OSM points),12
+added (Kazarman),1
+hospital sites used,171

@@ -1,0 +1,762 @@
+osm_id,lon,lat,amenity,healthcare,name,category,maternity
+636784573,71.25545,41.3085,hospital,,,hospital,False
+660153469,74.5918856,42.8747701,hospital,hospital,Life,hospital,False
+660546068,74.6194137,42.8712564,doctors,doctor,Поликлиника №4 (филиал),doctor,False
+660642822,74.5622646,42.8794258,doctors,,Medical Center Vedanta,doctor,False
+667994889,74.5893308,42.8750587,clinic,clinic,Центр Семейной Медицины №7,clinic/centre,False
+685060832,74.6177043,42.8837046,clinic,clinic,ЦСМ №4,clinic/centre,False
+854356650,72.7551157,41.0419636,hospital,,,hospital,False
+1119809672,74.5903727,42.8783215,clinic,clinic,Городская поликлиника студентов,clinic/centre,False
+1221376703,74.6240347,42.82599,doctors,,ЦСМ №15,doctor,False
+1221376705,74.6244115,42.8249211,hospital,birthing_centre,Частный Роддом,hospital,True
+1224278475,74.6275309,42.8351114,doctors,,ЦСМ №19,doctor,False
+1224420752,76.1764951,42.4567591,clinic,clinic,Городская поликлиника,clinic/centre,False
+1225401920,74.5986503,42.8476877,doctors,doctor,ЦСМ №16,doctor,False
+1333612473,74.6055707,42.8388001,doctors,,ЦСМ №18,doctor,False
+1482529694,74.5883722,42.8714765,doctors,doctor,Центр Медико-Консультативных Услуг и Спортивной Медицины,doctor,False
+1604720600,74.5951066,42.8690005,hospital,birthing_centre,Родильный дом №6,hospital,True
+1674117170,74.5628484,42.8434479,clinic,clinic,Центр семейной медицины №2,clinic/centre,False
+1678229213,74.5725166,42.843313,clinic,clinic,Медицинский центр,clinic/centre,False
+1685685850,75.2921458,42.8499449,hospital,hospital,Медицинский центр Айтыш-Ата,hospital,False
+1685715835,75.3035518,42.8390021,clinic,clinic,Центр китайской медицины,clinic/centre,False
+1686936197,74.6145821,42.8420721,,centre,Химиотерапевтическое отделение,clinic/centre,False
+1723737067,74.5986653,42.8822803,clinic,clinic,Центр семейной медицины №3,clinic/centre,False
+1727515904,74.6005998,42.8843635,clinic,clinic,,clinic/centre,False
+1752755893,74.6177364,42.927782,hospital,,,hospital,False
+1754753794,74.5641024,42.8422506,clinic,clinic,ЦСМ №2,clinic/centre,False
+1788778959,74.6141665,42.8391489,clinic,,Центр семейной медицины №6,clinic/centre,False
+1795397130,72.8059242,40.5139428,hospital,,Скорая помошь,hospital,False
+1827391282,74.5951438,42.8798706,clinic,,,clinic/centre,False
+1838566944,74.5431659,42.8626119,clinic,,ЖД поликлиника,clinic/centre,False
+1838572822,74.6091422,42.8643697,clinic,clinic,Малыш детская поликлиника,clinic/centre,False
+1841568595,72.7985659,40.5261936,hospital,,Центр реабилитацит,hospital,False
+1841580877,72.7974867,40.5220119,hospital,,Ошская Городская Клиническая Больница,hospital,False
+1841648810,72.813509,40.5334125,hospital,hospital,Ошская областная больница,hospital,False
+1842852247,72.7880988,40.508775,hospital,hospital,Поликлиника № 9,hospital,False
+1842916425,72.8155213,40.4914178,hospital,,Ошский Городской Роддом,hospital,True
+1846930929,74.5619565,42.8768262,clinic,,№1 оорукана,clinic/centre,False
+1846931778,74.5616132,42.876095,,centre,Кардиология,clinic/centre,False
+1849504298,74.5988095,42.8826428,doctors,,Городской гинекологический центр,doctor,True
+1850864392,74.6242633,42.8260948,clinic,,Городская поликлиника №15,clinic/centre,False
+1854094395,74.6028943,42.8381107,clinic,clinic,МЕDИ лтд,clinic/centre,False
+1886763750,74.5926655,42.8431594,clinic,clinic,Медицинский центр,clinic/centre,False
+1891025069,74.6948616,42.8779087,clinic,clinic,Центр Семейной Медицины Аламудунского района,clinic/centre,False
+1915434118,74.5449811,42.8482567,,centre,Центр протезирования и ортопедии,clinic/centre,False
+1972570162,74.6011057,42.8449922,clinic,clinic,ОВИС-МЕД,clinic/centre,False
+2037973735,72.9658464,40.60533,hospital,,Otuz-Adyr Hospital,hospital,False
+2180058522,74.6182057,42.8222074,clinic,clinic,"медицинский центр ""Эдельвейс""",clinic/centre,False
+2280889460,72.1792364,41.179685,hospital,,,hospital,False
+2333169581,74.6085567,42.8433643,clinic,clinic,Кардиоцентр,clinic/centre,False
+2351246849,74.5955531,42.8677391,doctors,doctor,Институт детского питания,doctor,False
+2563986549,74.6138317,42.8668194,clinic,clinic,Центр семейной медицины №4,clinic/centre,False
+2573952871,74.597308,42.8675332,clinic,clinic,Городской центр борьбы с туберкулезом,clinic/centre,False
+2574207729,74.6016037,42.8669668,clinic,clinic,Диагностический центр MediPark,clinic/centre,False
+2584864186,72.401839,40.5979773,hospital,,болница,hospital,False
+2607668258,74.6161268,42.868124,clinic,clinic,Частная детская клиника,clinic/centre,False
+2639208530,74.6105332,42.8571907,doctors,doctor,Эстет,doctor,False
+2639209159,74.6109124,42.8670349,doctors,doctor,"""СтомДента"" стоматологическая клиника",doctor,False
+2653599579,74.6131789,42.8291401,doctors,,Стоматологическая поликлиника №5,doctor,False
+2918358311,74.5639433,42.8766942,clinic,clinic,Центр семейной медицины № 1,clinic/centre,False
+2947245436,74.6177144,42.9302381,clinic,,Вита-Стом Стоматология,clinic/centre,False
+2997172879,72.9353415,41.8795649,hospital,hospital,Райондук оорукана - Районная больница,hospital,False
+3228488222,73.8468699,42.8245556,hospital,,Глазной врач,hospital,False
+3241206856,75.4034664,41.4581709,hospital,,больница,hospital,False
+3248864663,74.6159271,42.8745286,clinic,clinic,Республиканский диагностический центр,clinic/centre,False
+3257658037,74.6237178,42.8503484,doctors,doctor,Ала-Тоо медицинский центр,doctor,False
+3274205044,74.604091,42.838016,clinic,clinic,Дэм,clinic/centre,False
+3274205045,74.6036565,42.8376286,clinic,,Семья и здоровье,clinic/centre,False
+3338175801,74.6113637,42.8524548,doctors,doctor,Омега,doctor,False
+3338175802,74.6114053,42.849861,doctors,,Умай мед,doctor,False
+3360871180,74.5724975,42.8733523,clinic,,Центр семейной медицины №13,clinic/centre,False
+3367721756,74.5942711,42.8701794,clinic,clinic,Кольпос медицинский центр,clinic/centre,False
+3367721759,74.6082531,42.8656126,clinic,,Медицинский центр,clinic/centre,False
+3417272157,74.6161011,42.87191,clinic,clinic,Турмеда Азия,clinic/centre,False
+3423325424,74.438369,42.9955016,hospital,hospital,Амбулатория,hospital,False
+3527526808,74.6102574,42.8675717,clinic,,"Медицинский центр ""Ариготея""",clinic/centre,False
+3550353041,74.5501527,42.8477436,clinic,clinic,Протезно-ортопедический центр КР,clinic/centre,False
+3565116993,74.6477358,42.8836246,clinic,clinic,"Медицинский центр ""ЭОС""",clinic/centre,False
+3635708333,74.5847129,42.8776132,hospital,hospital,Amanat Kids,hospital,False
+3699525344,74.5820668,42.8729602,clinic,clinic,Гармония,clinic/centre,False
+3745008977,74.6096596,42.8289089,clinic,clinic,Medest,clinic/centre,False
+3764138642,74.6461157,42.8938201,hospital,,семейная поликлиника,hospital,False
+3764503485,74.5953414,42.8709973,clinic,clinic,Кардиоцентр,clinic/centre,False
+3797265629,76.3020987,42.3058632,hospital,hospital,,hospital,False
+3958470508,72.113343,40.2597699,,birthing_centre,Кызыл-Кия ТБ,health_post/other,True
+3994389457,74.6124497,42.870151,clinic,clinic,"Медицинский Центр ""Надежда""",clinic/centre,False
+4041639635,74.6006976,42.8689212,doctors,doctor,TOMEX medical imaging center,doctor,False
+4072844815,74.5968435,42.8751201,clinic,clinic,,clinic/centre,False
+4132115535,76.1344786,41.2501618,clinic,,УДТ,clinic/centre,False
+4132817189,74.5820033,42.8004913,doctors,,филиал ЦСМ #17,doctor,False
+4134799681,75.6773662,41.1271472,hospital,,,hospital,False
+4171748700,74.6113456,42.8508977,doctors,doctor,Скорая помощь Овис Мед 139,doctor,False
+4212460400,74.6094923,42.8853644,clinic,clinic,Медицинский центр доктора Громовой,clinic/centre,False
+4213527854,74.5766698,42.8933621,clinic,clinic,Habib medical centre,clinic/centre,False
+4213528389,74.5860625,42.8925341,clinic,clinic,Светочъ,clinic/centre,False
+4215302794,78.3625095,42.7330728,hospital,,род дом,hospital,False
+4221548590,75.2905851,42.8366298,clinic,clinic,KG clinic,clinic/centre,False
+4226276432,75.9894377,41.4275209,clinic,,Лаборатория Бонецкого,clinic/centre,False
+4234039002,72.2351244,42.527589,hospital,,,hospital,False
+4237753404,74.3415416,42.8596623,hospital,,,hospital,False
+4241439571,72.3144801,42.5158773,clinic,,Медпункт,clinic/centre,False
+4242687389,73.0062041,40.9255564,clinic,,Поликлиника #1,clinic/centre,False
+4246203191,72.9971658,40.9286059,clinic,,Юг-Сити;M,clinic/centre,False
+4270025689,72.6378909,41.0694574,hospital,,Мед. центр Панацея,hospital,False
+4302554470,72.4677235,41.2574434,hospital,,,hospital,False
+4302555067,72.4661999,41.2569535,hospital,hospital,Поликлиника,hospital,False
+4302555069,72.4650112,41.2566533,hospital,hospital,Төрөт үйү,hospital,True
+4302555072,72.4702797,41.2577608,hospital,hospital,Кургак учук бөлүмү,hospital,False
+4302555073,72.4694536,41.2574054,hospital,hospital,Хирургия,hospital,False
+4302806985,72.4242041,41.0426423,hospital,,ГСВ №13,hospital,False
+4306450551,72.6504276,41.0649172,clinic,,Клиника,clinic/centre,False
+4307243589,72.8053232,40.5634824,hospital,,Дарман Ош,hospital,False
+4313360590,72.806293,40.5649633,hospital,,Поликлиника УВД,hospital,False
+4313364689,72.8026276,40.5666457,hospital,,Псих диспансер,hospital,False
+4321120195,72.5894977,40.9425271,hospital,,ГСВ №6,hospital,False
+4321170591,72.7711915,40.5594411,hospital,,,hospital,False
+4321170791,72.7801362,40.5397592,clinic,,,clinic/centre,False
+4321180791,72.7837838,40.5491433,clinic,clinic,,clinic/centre,False
+4321245395,72.7994594,40.537999,clinic,clinic,Центр семейной медицины 2,clinic/centre,False
+4326923691,70.8350085,40.0050339,hospital,hospital,ГСВ Бужун,hospital,False
+4335472591,72.993199,40.8621828,clinic,,ФАП Кызыл-Багыш,clinic/centre,False
+4363902393,72.8187198,40.588575,hospital,,Авангард частный клиника,hospital,False
+4363923389,72.7958494,40.5490945,hospital,,Детская Городская больница,hospital,False
+4393813191,74.1496542,43.0724633,doctors,doctor,Медициналык борбор,doctor,False
+4406808796,74.5665053,42.7251476,hospital,,НИИ Курортологии и восстановительного лечения,hospital,False
+4406808800,74.5478242,42.8474827,clinic,,,clinic/centre,False
+4406832495,74.5468486,42.847555,,centre,Бишкекский Научно-исследовательский центр травматологии и ортопедии. 2 корпус,clinic/centre,False
+4406837695,74.546811,42.8482014,,centre,Бишкекский Научно-исследовательский центр травматологии и ортопедии. 1 корпус,clinic/centre,False
+4422400592,74.5788344,42.8523593,clinic,,Медицинский Центр Эргэнэ,clinic/centre,False
+4423285492,74.6157699,42.8395162,clinic,,,clinic/centre,False
+4428387193,75.3250122,42.8143092,clinic,,,clinic/centre,False
+4432069820,74.5863562,42.8416081,clinic,clinic,Медицинский центр Здоровье,clinic/centre,False
+4443382589,78.3601311,42.5266835,clinic,,Медпункт,clinic/centre,False
+4445436655,74.5936071,42.8730296,clinic,clinic,ЮРФА-CLinic,clinic/centre,False
+4453408589,72.8175637,40.5139764,hospital,hospital,"МЦ ""Кардиоазия""",hospital,False
+4456794884,72.797308,40.5267557,hospital,hospital,Кыргызско-Турецкая международная клиника,hospital,True
+4477022389,70.0008783,39.8448812,doctors,,,doctor,False
+4486397889,78.3943907,42.4932517,clinic,clinic,Городская Поликлиника,clinic/centre,False
+4493566592,74.6193711,42.8795858,doctors,doctor,"Медицинский центр ""Арт Медикал""",doctor,False
+4493567607,74.6199333,42.8797828,doctors,doctor,"Медицинский центр ""Здоровье""",doctor,False
+4529578994,72.7235109,41.0239773,clinic,,балдар санитория,clinic/centre,False
+4558386995,74.6166597,42.8729211,doctors,doctor,Кроха,doctor,False
+4590516733,74.6467245,42.856596,clinic,clinic,Skin Clinic,clinic/centre,False
+4601392091,72.9703588,40.8399329,clinic,,,clinic/centre,False
+4613497309,74.5910614,42.8734412,clinic,clinic,Поликлиника 312,clinic/centre,False
+4663401294,72.206375,41.3377768,hospital,hospital,ҮМБ - Таш-Көмүр шаарындагы үй-бүлөлүк медицина борбору,hospital,False
+4674114357,72.864737,40.6859951,hospital,,,hospital,False
+4683026646,74.6250813,42.8179289,clinic,clinic,Хьюман,clinic/centre,False
+4692757991,74.4324518,42.9195345,hospital,,,hospital,False
+4694870305,74.5961615,42.8439103,clinic,clinic,Кортекс МЦ,clinic/centre,False
+4695132802,72.8030685,40.5545297,clinic,,Касиет,clinic/centre,False
+4702086796,72.3712965,40.2995021,hospital,,,hospital,False
+4707698489,72.8027099,40.5149788,hospital,,,hospital,False
+4714346193,72.8004855,40.542431,clinic,,Поликлиника №2,clinic/centre,False
+4715980161,76.0071172,41.4260521,,hospital,Частная Больница,hospital,False
+4715998689,76.0063948,41.4251574,,hospital,Неврология,hospital,False
+4715998692,76.007004,41.4253023,,hospital,Светоизлучение,hospital,False
+4715998693,76.006309,41.4247753,,hospital,Старая неврология,hospital,False
+4715998695,76.0054205,41.4246154,,hospital,Лор,hospital,False
+4715998697,76.0049535,41.4252714,,hospital,Терапия,hospital,False
+4715998698,76.0050237,41.4255343,,hospital,Кардиология,hospital,False
+4715998699,76.0066052,41.4240676,,hospital,Морг,hospital,False
+4715998700,76.0049598,41.4254782,,hospital,Поликлиника,hospital,False
+4715998701,76.0052779,41.4243846,,hospital,Рентген,hospital,False
+4715998702,76.0070197,41.4251231,,hospital,Стамотология,hospital,False
+4715998703,76.0057692,41.4240184,,hospital,Спец-больница,hospital,False
+4715998704,76.0048954,41.4245147,,hospital,Психиатрическая больница,hospital,False
+4715998705,76.0048648,41.4244056,,hospital,Наркология,hospital,False
+4716940281,74.5954587,42.8722253,clinic,,КардиоМед,clinic/centre,False
+4718259001,72.796266,40.5487384,hospital,,Детская Городкая Больница,hospital,False
+4718259007,72.7959334,40.5485244,hospital,,,hospital,False
+4728674908,74.511945,41.9256159,clinic,clinic,детская поликлиника,clinic/centre,False
+4728674909,74.512189,41.9255404,hospital,hospital,Инфекционная,hospital,False
+4728674910,74.5106709,41.9263147,hospital,,Род.Дом,hospital,False
+4728674931,74.511004,41.9261963,hospital,,Хирургия,hospital,False
+4729221587,72.7995422,40.5543724,hospital,,Ошская Областная Детская Больница,hospital,False
+4755640821,75.9970883,41.4318719,doctors,,Медцентр Фонд АгаХан,doctor,False
+4778145931,74.6015872,42.8755807,clinic,clinic,Бейиш МЦ,clinic/centre,False
+4794439221,72.7960873,40.5967992,hospital,,Больница,hospital,False
+4794439321,72.7956758,40.5964157,clinic,,Центр семейной медицины,clinic/centre,False
+4840774023,75.2968651,42.8406037,clinic,,,clinic/centre,False
+4851145738,75.8580631,41.5674834,hospital,,,hospital,False
+4930894922,72.2333702,42.5278642,hospital,,Центр крови,hospital,False
+4931784326,76.0053776,41.4263775,clinic,,"ЭхоКГ, УЗИ",clinic/centre,False
+4932138124,72.756277,41.0420474,hospital,,,hospital,False
+4950533975,78.3876334,42.4986419,doctors,doctor,ГСВ УМЮТ,doctor,False
+4984013426,72.9685148,42.1790802,doctors,,,doctor,False
+5007217249,72.068197,41.1157172,hospital,,Терапия,hospital,False
+5007217282,72.0774231,41.1216635,hospital,,Сарик Больница,hospital,False
+5025693930,72.7865426,40.6295064,hospital,,ГСВ Монок,hospital,False
+5045081503,73.2543978,39.7236182,doctors,,Группа семейных врачей №9 посёлка Сары-Таш,doctor,False
+5189904283,74.5109479,41.9263287,hospital,hospital,Реанимация,hospital,False
+5227914521,72.8714515,40.7001957,hospital,,Карасуйская детская больница,hospital,False
+5323433422,72.9984889,42.3976383,hospital,,Больница,hospital,False
+5337377332,72.8000432,40.5229699,hospital,hospital,Военный госпиталь,hospital,False
+5341314421,72.8080508,40.5052026,clinic,clinic,Медицинский центр Нур,clinic/centre,False
+5341314422,72.8081171,40.5056405,clinic,clinic,Медицинский центр Нур,clinic/centre,False
+5357332523,74.613449,42.8907613,clinic,clinic,Центр геронтологии Ардагер,clinic/centre,False
+5394653421,71.2945613,40.3418789,doctors,,Qvp,doctor,False
+5440411421,74.6449653,42.8518337,doctors,,Сеанс,doctor,False
+5556203425,72.1832992,41.2004762,hospital,hospital,,hospital,False
+5564350584,72.8163806,40.5540205,clinic,clinic,Ошский межобластной онкологический центр,clinic/centre,False
+5579731843,74.5983217,42.8746814,clinic,clinic,Спец поликлиника,clinic/centre,False
+5581999686,74.617494,42.8655249,clinic,clinic,Юни Клиник,clinic/centre,False
+5598811326,72.7278915,40.6130224,clinic,clinic,Madadsino,clinic/centre,False
+5621203121,74.5978582,42.8676544,clinic,clinic,,clinic/centre,False
+5621239021,74.596371,42.8660002,clinic,,ЦЕНТР АНДРОЛОГИЙ И УРОЛОГИЙ,clinic/centre,False
+5661725292,69.6648607,40.1223331,hospital,hospital,Больничный комплекс,hospital,False
+5770074553,71.8121979,41.5744779,clinic,clinic,N 5 уй-булолук ФАП,clinic/centre,False
+5828664989,72.9008262,40.8986542,hospital,,Роддом,hospital,True
+5877674885,71.7965078,39.978741,hospital,,,hospital,False
+5912978985,72.9439692,41.8851634,clinic,,ФАП Кызыл Туу,clinic/centre,False
+5922670280,70.6252485,40.0935461,hospital,hospital,Санаторий Зумрад,hospital,False
+5971119855,73.0043582,40.9517541,,clinic,,clinic/centre,False
+5995716049,72.5109062,40.2666149,hospital,hospital,Мед.пунк,hospital,False
+6026182885,73.0201243,40.8625525,doctors,,ФАП,doctor,False
+6073895264,74.046781,42.7844103,hospital,hospital,Мед пункт с. Ак-Торпок,hospital,False
+6074913794,74.0071443,42.8374096,clinic,,Дядя Коля,clinic/centre,False
+6114861786,74.5740725,42.8681602,clinic,clinic,Клиника Элдик,clinic/centre,False
+6124072687,73.2092453,40.6584388,hospital,,Медпункт,hospital,False
+6132192085,74.5805294,42.8430887,clinic,clinic,КУБУЛ,clinic/centre,False
+6162792788,72.9962778,40.9379764,clinic,,ОАО СТОМАТОЛОГИЯ,clinic/centre,False
+6164195485,74.3855031,43.1145598,hospital,,ЦОВП,hospital,False
+6164195486,72.9702163,40.9409561,clinic,,Областной ЦСМ,clinic/centre,False
+6164195585,72.5083944,40.5129559,hospital,,ТБ Араванского района,hospital,False
+6165088285,77.6711037,42.7347556,hospital,,ЦОВП Ананьев,hospital,False
+6165249285,78.3628932,42.7328285,hospital,,ТБ Тюпского района,hospital,False
+6165251985,77.998851,42.3427107,hospital,,ЦОВП Жеты-Огузского района,hospital,False
+6167540685,75.5811496,42.7409474,hospital,,ЦОВП Орловка,hospital,False
+6236569786,72.133048,40.2621044,clinic,clinic,Центр семейной медицины,clinic/centre,False
+6273533593,73.0036434,40.9301316,clinic,,Зубо врач,clinic/centre,False
+6273534690,73.0044991,40.9297869,clinic,,Глазной Авангард,clinic/centre,False
+6285567185,71.7529902,41.4875323,hospital,,,hospital,False
+6300945207,74.6416356,42.7294168,hospital,hospital,ЦОВП «Арашан»,hospital,False
+6302857187,74.0742825,42.8338621,hospital,,Психоневрологический детский санаторий «Родничок»,hospital,False
+6317752485,73.8525123,42.8048573,clinic,,стоматология Жайыльского района,clinic/centre,False
+6423209586,71.4975704,41.4074931,hospital,,Районная больница,hospital,False
+6512476285,76.0052016,41.4259074,clinic,,Нарынский областной центр семейной медицины,clinic/centre,False
+6541567059,74.6353207,42.851297,clinic,clinic,Мед.центр Баласагын,clinic/centre,False
+6641321181,72.8357574,40.4955154,clinic,clinic,,clinic/centre,False
+6665596285,75.4240698,42.8067442,hospital,,Народная медицина,hospital,False
+6691852985,72.2076245,41.337196,hospital,hospital,Таш-Көмүр аймактык ооруканасы,hospital,False
+6709322844,74.9533731,41.2691734,hospital,hospital,Районное больница хирургия,hospital,False
+6709322845,74.9529949,41.2698192,hospital,hospital,Роддом,hospital,True
+6715163486,73.0094645,40.9493695,hospital,,Областная психиатрическая больница,hospital,False
+6718999850,75.3039628,42.8363597,hospital,,Гемотест,hospital,False
+6722958985,76.3878942,41.4651472,clinic,,,clinic/centre,False
+6728944785,72.7540227,41.040379,hospital,,Центр семейной медицины,hospital,False
+6799265586,72.1243183,40.2625497,hospital,,Туберкулёзная больница,hospital,False
+6800964186,72.0518301,40.2290956,hospital,,ЦОВП Уч-Коргон,hospital,False
+6807076587,69.642594,39.9215052,hospital,,ЦОВП Сулюкта,hospital,False
+6814236494,70.5708353,39.975767,hospital,hospital,Поликлиника Чоркух,hospital,False
+6814237060,70.578132,39.986183,hospital,hospital,Беморхонаи №2,hospital,False
+6821742085,72.8690699,40.7025017,hospital,,Карасуйская территориальная больница,hospital,False
+6822463285,72.8913892,40.6496427,hospital,,Карасуйская противотуберкулёзная больница,hospital,False
+6836313785,72.611287,40.2644551,clinic,,центр семейной медицины «Медигос»,clinic/centre,False
+6836382785,72.6346215,41.0649619,clinic,,,clinic/centre,False
+6846290085,73.4972836,40.6643037,hospital,,Каракочкорский реабилитационный центр,hospital,False
+6846728787,73.5802205,40.6373148,clinic,,Каракулжа ЦСМ,clinic/centre,False
+6853062486,72.8186091,40.487546,hospital,,Ошская детская туберкулёзная больница,hospital,False
+6907727185,74.5802854,42.8679223,clinic,clinic,Клиника Прайм,clinic/centre,False
+7050613344,74.6093331,42.85442,clinic,clinic,Life Clinic,clinic/centre,False
+7052993290,74.6062822,42.8624707,doctors,doctor,Virton центр слуховых аппаратов,doctor,False
+7147142685,71.7532726,41.4876148,hospital,,Оруу кана,hospital,False
+7159980285,73.8374529,42.7461457,hospital,,Индом Психология,hospital,False
+7414179590,74.4899918,43.1140423,clinic,clinic,,clinic/centre,False
+7559240534,70.8202078,40.0631104,clinic,clinic,,clinic/centre,False
+7621878785,73.0370229,41.0037073,hospital,,,hospital,False
+7695759126,74.6044491,42.8685294,,centre,"Medik.kg - врачи, клиники и услуги в Бишкеке",clinic/centre,True
+7714771404,70.8222264,40.062338,clinic,clinic,Гемодиализ,clinic/centre,False
+7717857545,70.8060011,40.0455033,hospital,hospital,Кургак учук диспансери,hospital,False
+8008747619,74.6169366,42.8407131,,hospital,Медицинская клиника ЭКСПЕРТ,hospital,True
+8108414941,74.6259454,42.8305952,doctors,,Мир здоровья,doctor,False
+8108415023,74.624446,42.8295133,doctors,,Корейский медцентр,doctor,False
+8571267064,72.7421642,41.6519296,hospital,hospital,,hospital,False
+9009805717,72.7988254,40.5230464,clinic,clinic,,clinic/centre,False
+9050123117,74.6210083,42.8520016,clinic,clinic,,clinic/centre,False
+9223708965,74.6356845,42.885865,clinic,clinic,Нова-Мед,clinic/centre,False
+9332020917,76.0051111,41.4264064,doctors,,,doctor,False
+9571005517,72.6371577,40.2594475,hospital,,ЦГСЭН Ноокат,hospital,False
+9571011517,72.4990156,40.5155759,hospital,,ЦГСЭН Араван,hospital,False
+9571020417,72.615662,40.2581127,hospital,,больница Ноокат,hospital,False
+9572186817,72.7802002,40.5191305,doctors,doctor,ЦГСЭН Ош,doctor,False
+9574254217,73.2965276,40.771335,hospital,,ЦГСЭН Узген,hospital,False
+9574254317,73.3028102,40.7704159,clinic,,ЦСМ Узген,clinic/centre,False
+9576932817,73.3032884,40.7697365,hospital,hospital,ЦСМ Узген,hospital,False
+9580459817,73.4447312,40.3180987,hospital,,Территориальная больница Алай,hospital,False
+9580459917,73.4407045,40.3130489,clinic,,Биринчи медициналык-санитардык жардам көрсөтүү бөлүмү,clinic/centre,False
+9582659917,72.8736445,40.70427,clinic,,ЦСМ Карасуу,clinic/centre,False
+9593271304,72.9598085,40.9200176,hospital,hospital,ФАП,hospital,False
+9597552348,72.991632,40.9432885,clinic,clinic,Поликлиника №5,clinic/centre,False
+9766300417,75.3083084,42.8434989,clinic,,ЦГСЭН г. Токмок,clinic/centre,False
+9766300717,75.2806649,42.8248969,clinic,,"ЦГСЕНдин бактериологиялык лабораториясы, Токмок шаары",clinic/centre,False
+10077747450,78.3941758,42.4943247,clinic,clinic,Медси,clinic/centre,True
+10108947988,78.3815302,42.4936208,doctors,doctor,Клиника Д. Молчанова,doctor,False
+10108948049,78.3848506,42.490672,doctors,doctor,,doctor,False
+10108948065,78.3863099,42.4882689,doctors,doctor,,doctor,False
+10120026929,78.3989897,42.5019796,doctors,doctor,"Группа семейных врачей ""Восход""",doctor,False
+10214650794,77.0482207,42.6502956,clinic,clinic,,clinic/centre,False
+10255383267,74.7036946,43.0461697,doctors,laboratory,Invivo,doctor,False
+10266971947,73.0128273,40.9456926,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971948,72.807807,40.511868,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971949,72.506547,40.5158097,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971950,74.5977955,42.8814341,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971951,74.58579,42.8711325,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971952,77.1898502,42.6564975,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971953,74.5953869,42.8629072,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971954,74.5632085,42.8769017,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971955,74.649461,42.881341,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971956,74.5681518,42.8418299,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971957,74.591648,42.8787257,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971958,74.5710862,42.8427995,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971959,74.6052093,42.8445734,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971960,74.6021488,42.8428349,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971961,74.59948,42.8835843,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971962,74.597227,42.864999,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971964,74.6290031,42.875339,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971965,74.4697845,43.0540177,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971966,74.6143877,42.8351251,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971967,74.6754842,42.8771061,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971968,74.58704,42.8431436,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971969,74.609621,42.854374,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971970,74.5883006,42.8432675,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971971,74.5757693,42.8710538,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971972,74.5628035,42.8212058,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971973,74.597109,42.8649125,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971974,74.6173945,42.8652998,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971975,74.6170726,42.8407895,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971976,74.5794841,42.8752152,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971977,74.599308,42.871797,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971978,74.6077842,42.8367733,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971979,74.6011242,42.8736781,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971980,74.5075768,42.8713919,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971981,74.614436,42.8673149,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971982,74.6280402,42.8204778,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971983,74.6156994,42.8427424,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971984,74.6027175,42.8380774,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971985,74.5811713,42.851987,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971986,74.591101,42.873601,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971987,74.5458412,42.8488447,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971988,74.686212,42.854571,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971989,74.68519,42.8794805,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971990,77.0843321,42.6496641,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971991,74.6158254,42.839818,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10266971992,77.0703687,42.6437968,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971993,73.2963449,40.7700443,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971994,75.2886,42.8276,doctors,laboratory,Бонецкийдин лабораториясы,doctor,False
+10266971995,75.3016663,42.836439,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971996,75.2892745,42.8258839,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971997,75.305408,42.8444042,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971998,72.2296432,42.5278135,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266971999,72.2471103,42.5178666,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972000,72.617625,40.265135,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972001,75.9854874,41.4278681,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972002,72.1304369,40.2650489,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972003,78.3959591,42.493468,doctors,doctor,Intelmed,doctor,False
+10266972004,78.4013531,42.4887549,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972005,78.3996499,42.4959362,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972006,76.9930244,42.1173651,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972007,73.8558215,42.7997305,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266972008,73.8468307,42.7967665,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973609,73.8448459,42.8156812,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973611,71.7257988,40.1291883,doctors,,Intelmed,doctor,False
+10266973612,72.0515599,40.2288201,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973613,72.9774,40.9503,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973614,72.9011535,40.887153,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973615,73.010931,40.9275416,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973616,72.9816198,40.9332439,doctors,,Intelmed,doctor,False
+10266973617,72.2199795,41.3375899,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973618,73.010799,40.943349,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973619,72.9035218,40.8971937,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973620,72.987,40.926,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973621,74.0926659,42.8221855,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973622,76.1757713,42.456319,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973623,73.5923052,40.6332559,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973624,72.7995837,40.5429404,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973625,72.798691,40.5232397,doctors,laboratory,Бонецкий Лабораториасы,doctor,False
+10266973626,69.5437421,39.8344891,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973627,72.8781573,40.7085648,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973628,72.7736588,40.50204,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973629,72.8219265,40.5012817,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10266973630,72.8117419,40.5334246,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10310717163,74.5870732,42.8673771,doctors,laboratory,Инвитро,doctor,False
+10310725412,74.6156946,42.842149,doctors,laboratory,Инвитро,doctor,False
+10706275709,74.5856962,42.8468959,doctors,laboratory,Инвитро,doctor,False
+10706275710,74.5944508,42.8701457,doctors,laboratory,Инвитро,doctor,False
+10706275711,74.5633721,42.8756044,doctors,laboratory,Инвитро,doctor,False
+10725112292,71.7269629,40.1330068,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725112294,73.367934,40.755127,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112295,70.8176002,40.0641367,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112296,72.8051492,40.5336147,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112297,74.6926974,42.8746629,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725112298,73.0034262,40.9213726,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112299,72.1847999,41.1722904,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725112301,72.7543294,41.0405444,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112302,71.6610877,41.4351137,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112303,73.3114564,40.7696827,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725112304,72.808355,40.484801,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125905,72.8076007,40.5347522,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125906,75.290696,42.8194115,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125907,73.8594854,42.794885,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125908,74.634987,42.911818,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125909,74.6174052,42.8898023,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125910,74.6127677,42.8745921,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125911,74.577228,42.82887,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125912,74.6921342,42.8765852,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125913,74.693905,42.86343,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125914,74.5880109,42.8481721,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125915,74.639783,42.8889318,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125916,74.5814154,42.8736722,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125917,74.5950079,42.873633,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125918,74.6048444,42.8394089,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125919,74.5833894,42.851755,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125920,74.5768476,42.882859,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125921,74.5985,42.8693,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125922,74.5995176,42.883091,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10725125923,73.1912828,40.6916333,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125924,74.2871958,42.8560297,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125925,78.3864105,42.5323462,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125926,70.821,40.0556,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125927,72.9071739,40.8970974,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10725125928,74.5977634,42.8695186,doctors,laboratory,Бонецкий лабораториясы,doctor,False
+10732894906,74.6121982,42.852361,clinic,,,clinic/centre,False
+10765768481,74.6208351,42.8273642,clinic,,Прогресс,clinic/centre,False
+10773048781,72.798734,40.5223342,doctors,laboratory,Инвитро,doctor,False
+10774687292,74.547877,42.839873,doctors,,Группа семейных врачей №5,doctor,False
+10774687293,74.5477456,42.8398789,doctors,,Центр семейной медицины №12,doctor,False
+10822013905,74.7281811,42.8697467,clinic,,,clinic/centre,False
+10907448770,74.6865793,42.8806244,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448771,73.0095899,40.9274484,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448772,72.0559037,40.2324495,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448773,75.984605,41.4293825,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448774,72.8984713,40.8951398,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448775,74.5443848,42.8760486,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448777,72.7428763,41.0332854,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448778,72.8245766,40.6215222,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448779,72.8231871,40.5662418,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+10907448780,75.2905002,42.8368048,doctors,laboratory,Лаборатория Бонецкого,doctor,False
+11024974792,74.7033593,42.942181,doctors,,ФАП,doctor,False
+11031842683,74.7087532,43.0287688,doctors,laboratory,Invitro,doctor,False
+11052530680,72.131933,40.2616509,doctors,doctor,Урологическое отделение,doctor,False
+11091340162,74.578242,42.8793688,clinic,clinic,MedCity,clinic/centre,False
+11126763042,74.5851317,42.8826806,clinic,clinic,Радуга,clinic/centre,True
+11136260332,74.5913093,42.8703328,clinic,clinic,Золотое яблоко,clinic/centre,False
+11152340634,74.6145756,42.8196789,doctors,laboratory,Инвитро,doctor,False
+11152345543,73.8456615,42.7973489,doctors,laboratory,Инвитро,doctor,False
+11152348644,74.6199823,42.8725135,doctors,laboratory,Инвитро,doctor,False
+11152349232,72.7723651,40.5016808,doctors,laboratory,Инвитро,doctor,False
+11251858522,74.6245882,42.8765184,clinic,centre,Китайский медицинский центр,clinic/centre,False
+11255212379,74.6070057,42.8707869,clinic,,Acibadem,clinic/centre,False
+11493851324,74.8447926,42.9033722,doctors,,Травматологический пункт,doctor,False
+11543808771,73.2416103,40.841327,clinic,,,clinic/centre,False
+11656991869,74.5857329,42.8842701,clinic,clinic,,clinic/centre,False
+11731507846,75.2936894,42.8502526,clinic,centre,"Мед. Центр ""Здоровье""",clinic/centre,False
+11811233252,74.285652,42.855339,doctors,laboratory,Инвитро,doctor,False
+11893142869,74.5424985,42.8476125,clinic,clinic,Бишкек Кардио,clinic/centre,False
+11898493469,74.6390028,42.9409147,clinic,,Үй-бүлөлүк медицина борбору,clinic/centre,False
+12020127852,74.6259583,42.8338285,clinic,clinic,Медицинский центр,clinic/centre,False
+12115526750,72.7991099,40.5174791,doctors,doctor,Өмүр,doctor,True
+12115526751,72.7958635,40.5265332,doctors,doctor,Козанова Подологиялык Борбору,doctor,False
+12115899133,73.3651402,40.2451137,doctors,doctor,№1 Үй-Бүлөлүк дарыгерлер тобу Таш-Корго емканасы,doctor,False
+12137243679,74.6259414,42.8422726,clinic,clinic,Adalin Clinic,clinic/centre,False
+12142216006,74.5810859,42.85202,doctors,doctor,К-мед,doctor,True
+12146262262,74.6177051,42.8365466,doctors,doctor,,doctor,False
+12148849141,74.6156597,42.8418202,doctors,doctor,Авиценна,doctor,False
+12272992593,74.091604,42.820926,doctors,,Инвитро,doctor,False
+12552951470,72.036909,42.4698376,hospital,hospital,,hospital,False
+12552976813,72.261857,42.5255898,hospital,hospital,Таласская областная больница ветеранов ВОВ и труда,hospital,False
+12552979925,71.8002241,42.6972199,hospital,hospital,Медпункт,hospital,False
+12552997136,72.2335844,42.5070144,hospital,hospital,Медпункт,hospital,False
+12553251232,72.2462291,42.5222456,hospital,hospital,Шаардык поликлиника,hospital,False
+12749704458,71.0797137,41.2625456,doctors,,Медпункт,doctor,False
+13116485501,74.6131491,42.874568,clinic,,Бест клиник,clinic/centre,False
+13180130718,72.664189,40.2966745,hospital,hospital,нервология,hospital,False
+13180330993,72.6406397,40.2651705,clinic,clinic,БАРЫН,clinic/centre,True
+13180672676,72.6340624,40.2646286,clinic,clinic,РЕНГЕН,clinic/centre,False
+13201640724,74.5915555,42.8772149,doctors,,Обозов правка атланта,doctor,False
+13647033401,74.6180214,42.8223352,doctors,doctor,Круглосуточная педиатрическая служба,doctor,False
+13818250001,74.6069381,42.8170398,doctors,doctor,AVANGARD HOME,doctor,False
+13820024101,74.6069474,42.8170739,doctors,doctor,,doctor,False
+14125573692,74.6118951,42.8569849,clinic,clinic,Анкалайф,clinic/centre,False
+14148125901,78.4174127,42.4900493,clinic,clinic,Zhannat medical center,clinic/centre,False
+14148125902,78.3912415,42.4878942,clinic,clinic,Эндомед+,clinic/centre,False
+14159216501,78.3979807,42.4728491,clinic,clinic,Ай Мед,clinic/centre,False
+14218803373,74.6031035,42.8821581,clinic,clinic,Мама Доктор,clinic/centre,False
+14348110636,74.648153,42.813034,clinic,clinic,Мама Доктор Плюс,clinic/centre,False
+14364463525,74.5985564,42.8476772,doctors,doctor,"ЦСМ №2 ГСВ №11, 12",doctor,False
+25487639,74.59657404,42.87115781,hospital,hospital,Национальный госпиталь,hospital,False
+37079655,74.59944933333334,42.874281133333334,clinic,clinic,Спец Поликлиника,clinic/centre,False
+48169541,74.63734641111111,42.88202406666667,clinic,clinic,Поликлиника №9,clinic/centre,False
+48226456,74.62913271666666,42.87460154,clinic,clinic,Центр семейной медицины №8,clinic/centre,False
+49130691,74.59849572,42.88222392,clinic,,Поликлиника №3,clinic/centre,False
+50446891,74.59615694,42.86954034,clinic,clinic,Национальная поликлинника,clinic/centre,False
+50668507,74.6178019,42.883354454545454,clinic,clinic,Поликлиника №4,clinic/centre,False
+51756890,74.61580430000001,42.87456571428571,doctors,doctor,РДЦ,doctor,False
+52455286,74.59717811428571,42.86755115714286,clinic,clinic,Противотуберкулезный диспансер,clinic/centre,False
+52467005,74.61198845555555,42.845725433333335,clinic,clinic,Госпиталь микрохирургии глаза доктора Исманкулова,clinic/centre,False
+52587603,74.59867599090909,42.882618109090906,hospital,birthing_centre,Роддом №3,hospital,True
+53095737,74.59608586666667,42.87124551111111,clinic,centre,ЦСМ №7,clinic/centre,False
+53095776,74.5984330888889,42.87037499444445,,centre,Центр андрологии и урологии,clinic/centre,False
+53274162,74.581237,42.87167332,clinic,clinic,,clinic/centre,False
+53575023,74.60827695555555,42.86908151111111,clinic,clinic,,clinic/centre,False
+54053294,74.6134055,42.84209628695652,,centre,Детское отделение,clinic/centre,False
+54053303,74.5821212,42.852760399999994,clinic,,Поликлиника №2,clinic/centre,False
+54053314,74.6145591117647,42.84128252941177,,hospital,,hospital,False
+54340552,74.61245267058824,42.86858602352942,,birthing_centre,Роддом №1,health_post/other,True
+54985268,74.59632802857142,42.87064087857143,,centre,Национальный центр микрохирургии глаза,clinic/centre,False
+58986610,74.61938145555555,42.82985134285715,,clinic,Кыргызский Национальный Центр Репродукции Человека,clinic/centre,False
+64441687,74.60200258333333,42.8712107,clinic,clinic,Неомед,clinic/centre,False
+74870222,72.799505025,40.56090096666667,hospital,,Кожно Венерический Диспансер,hospital,False
+81164770,74.62447218181818,42.824949836363636,clinic,clinic,Клиника репродуктивного здоровья,clinic/centre,False
+82206788,74.54606771666667,42.84797246666667,hospital,hospital,Городская клиническая больница №4,hospital,False
+87054719,74.60290894285716,42.83811264285714,clinic,clinic,Меди,clinic/centre,False
+87766037,74.61643246,42.832346,clinic,clinic,Бона,clinic/centre,False
+88514301,74.65093891000001,42.880631519999994,hospital,hospital,Чуйская областная объединенная больница,hospital,False
+88720713,74.6137337142857,42.839477471428566,clinic,clinic,Онкологическая поликлиника,clinic/centre,False
+88835573,74.57735693333333,42.880983311111116,clinic,clinic,,clinic/centre,False
+152189486,74.58422502857142,42.86513071428572,doctors,doctor,КРСУ Медицинский корпус,doctor,False
+155041442,74.5922838,42.87747277142857,hospital,,,hospital,False
+155771518,74.59517708000001,42.879854339999994,doctors,,Кардиоцентр,doctor,False
+155792731,74.57115368235293,42.84210130882353,hospital,centre,Эне жана баланы коргоо улуттук борбору,hospital,True
+156416700,74.59470446,42.867111799999996,clinic,clinic,Корейский Мед Центр,clinic/centre,False
+156419336,74.59484652727272,42.86160746363636,hospital,hospital,Республикалык жугуштуу оорулар клиникалык ооруканасы,hospital,False
+159207698,74.54170024444444,42.73682304444444,clinic,clinic,Оорукана - Байтик айыл округу ФАП,clinic/centre,False
+159805007,75.31325606,42.78590996,hospital,,Поликлиника,hospital,False
+159805008,75.31299426000001,42.785995220000004,hospital,,,hospital,False
+160194394,75.31105469166667,42.84276087083333,hospital,,Токмокская территориальная больница,hospital,False
+160195108,75.30901022222221,42.84374954444444,clinic,,Городская поликлиника,clinic/centre,False
+160314195,74.61293816666665,42.921099866666665,hospital,,Городская туберкулезная больница,hospital,False
+160315131,74.61769662222223,42.92774162222222,clinic,,Поликлиника №10,clinic/centre,False
+160511461,74.56284414,42.90410064,clinic,,,clinic/centre,False
+160763180,74.53145938,42.8800854,hospital,,Республиканский центр наркологии,hospital,False
+161232804,74.58216331999999,42.85202856,hospital,hospital,М.М. Мамакеев атындагы Улуттук хирургия борбору,hospital,False
+161638830,74.59353702857143,42.872923532142856,clinic,clinic,,clinic/centre,False
+163524888,75.29309614,42.84738376,hospital,,"Медицинский центр ""Надежда""",hospital,False
+163525306,75.31180825999999,42.846432379999996,hospital,,Инфекционный стационар,hospital,False
+163525599,75.31146182222223,42.846838677777775,hospital,,Инфекционная больница,hospital,False
+163891515,74.90573025714286,42.59588534285714,clinic,clinic,Поликлиника,clinic/centre,False
+163901890,74.5727673,42.83579262,doctors,,,doctor,False
+163960827,75.28096201818181,42.82603676363636,hospital,,Чүй районунун аймактык ооруканасы,hospital,False
+163960834,75.28175025714286,42.8256546,clinic,,Поликлиника Чуйского р/на,clinic/centre,False
+164025390,75.29752478,42.8454659,hospital,,ГСВ №3,hospital,False
+164025651,75.30234152,42.84466192,hospital,,Дом ребенка,hospital,False
+167423348,73.27082764,40.84397686,hospital,hospital,Айылдык оорукана,hospital,False
+168103277,71.31324016,41.23762688,hospital,,Больница,hospital,False
+168103282,71.31365576,41.23707342,hospital,,Родильный дом,hospital,True
+168111061,72.79800799333334,40.52453607333334,clinic,clinic,Поликлиника №1,clinic/centre,False
+169444293,76.01820802857142,41.427480871428564,hospital,,,hospital,False
+171380698,72.71137324,40.51454086,hospital,hospital,Филиал №6 Центра семейной медицины №1,hospital,False
+173482734,72.78806349999999,40.50876832,clinic,clinic,Поликлиника №9,clinic/centre,False
+173949875,74.561619525,42.87612755,hospital,,№1 шаарлык клинкалык оорукана,hospital,False
+175050554,69.54547507777778,39.835460077777775,hospital,,Районная больница,hospital,False
+175052453,75.96391086,41.4272234,hospital,,Районная больница,hospital,False
+175546295,74.61379894,42.88536186,doctors,doctor,Фитоцентр Вольвич,doctor,False
+177314617,74.59194672,42.88444852,clinic,clinic,Medecins Sans Frontieres,clinic/centre,False
+177808402,75.31147786,42.84464122,hospital,,Станция скорой помощи,hospital,False
+177960872,70.81947497142856,40.06497627142857,hospital,hospital,,hospital,False
+177960875,70.81878885833333,40.0644126,hospital,hospital,Облустук оорукана,hospital,False
+181219946,74.68771244285713,42.88177951428571,hospital,,Чуйская Туберкулезная больница,hospital,False
+181232510,73.00372358,40.94891642,hospital,,,hospital,False
+181232691,72.98152898,40.935959860000004,clinic,hospital,Поликлиника №2,hospital,False
+181233057,73.00299414,40.949190540000004,hospital,,Родильный дом,hospital,True
+181233093,73.00455195555556,40.92505065555556,hospital,hospital,,hospital,False
+181239298,74.6528069,42.875443080000004,clinic,dialysis,Вита,clinic/centre,False
+181298285,74.647509625,42.8836137375,clinic,clinic,,clinic/centre,False
+182078166,76.17645422000001,42.45773668,hospital,,,hospital,False
+182232732,72.99109114000001,40.93194592,hospital,hospital,Кардиолог,hospital,False
+182492214,72.13351285714285,40.26306055714286,hospital,hospital,Детская болница,hospital,False
+186248894,74.56671046,42.804827440000004,hospital,hospital,Больница №17,hospital,False
+189475409,74.64661288181819,42.8568488,doctors,doctor,Скин Клиник,doctor,False
+189478543,74.65595542,42.85632364,clinic,clinic,,clinic/centre,False
+190769486,72.9141021,41.8912347,hospital,hospital,Кургак учукка каршы оорукана,hospital,False
+191188391,72.93495158,41.8799596,clinic,clinic,,clinic/centre,False
+191188829,72.9348297,41.87962144,clinic,,,clinic/centre,False
+193076641,72.81530405999999,40.49136368,hospital,,Роддом,hospital,True
+193253835,72.69165591764705,41.63324185588235,hospital,hospital,Городская Больница,hospital,False
+194876649,74.85103447777777,42.879434655555556,clinic,,,clinic/centre,False
+195508847,74.67625688000001,42.880965700000004,hospital,hospital,Э. Х. Акрамов атындагы Чүй облустук бириккен ооруканасы,hospital,False
+195681954,74.66114823333334,42.87833868888889,clinic,clinic,Медикон,clinic/centre,False
+195843193,74.48986578571429,43.11402924285714,hospital,hospital,,hospital,False
+195947204,74.67565791666667,42.87693653333333,clinic,clinic,Поликлиника №5,clinic/centre,False
+197464950,76.1392477,41.190483640000004,hospital,,№2 Оору кана,hospital,False
+198886182,74.09156136666667,42.82262222666667,hospital,,Роддом,hospital,True
+198886410,74.0909943,42.821648700000004,hospital,,ЦСМ Московского района,hospital,False
+205027317,71.72901844,40.1329621,hospital,hospital,Үй-бүлөлүк медицина борбору,hospital,False
+206397502,71.72531782,40.1284018,hospital,,Роддом,hospital,True
+206528203,71.68374331666666,40.060101949999996,hospital,,,hospital,False
+206528204,71.68390136,40.05995808,hospital,hospital,Охна Уй-булолук ооруканасы,hospital,False
+208181610,74.5692598,42.72571628,hospital,,Участковый,hospital,False
+209017692,74.28747247999999,42.85517548,clinic,centre,Үй-бүлөлүк медицина борбору,clinic/centre,False
+209949047,73.85657088888888,42.79808867777778,clinic,,Красная Поликлиника,clinic/centre,False
+222136062,72.48072331538461,41.035502,clinic,clinic,Алтын-Тамыр,clinic/centre,False
+222313926,75.51786853,42.814744080000004,hospital,hospital,Республиканская психиатрическая больница,hospital,False
+231849027,73.68057043333334,42.793267811111114,hospital,,Жугуштуу оорулар ооруканасы,hospital,False
+231849029,73.67873062222222,42.79308325555556,hospital,hospital,Панфилов атындагы борбордук райондук оорукана,hospital,False
+232928086,73.68599284,42.825396160000004,clinic,,ЦСМ Панфиловского района №1 Г. Каинда,clinic/centre,False
+234173844,71.5778536945946,42.6098120054054,hospital,,Больница,hospital,False
+234310055,72.80571847777779,40.566901211111116,hospital,,Детская больница,hospital,False
+234337445,72.9974521,41.86262506,clinic,,,clinic/centre,False
+234811664,72.1982203,42.53010930526316,hospital,,Таласская областная больница,hospital,False
+236055685,74.6010361,41.24946636,hospital,hospital,Медпункт,hospital,False
+239524953,74.65127581875001,42.78810541875,hospital,hospital,Республикалык аскердик госпитал,hospital,False
+240375415,74.5034211909091,42.73672100909091,hospital,hospital,Балдардын кургак учук ооруканасы,hospital,False
+240999383,78.4173626375,42.4858244125,hospital,hospital,Областная больница,hospital,False
+249442571,75.74815963333333,42.212462922222215,hospital,,Кочкор айыл аймак оорукана,hospital,False
+250837452,74.69629631666668,43.045438391666664,hospital,hospital,Поликлиника,hospital,False
+251286457,75.28651538571428,42.839536571428575,clinic,,"Центр эстетической стоматологии ""OneClinic""",clinic/centre,False
+251437416,72.6380834,41.06055027142857,hospital,,Районная больница,hospital,False
+251584968,70.81993374,40.06452826,hospital,hospital,,hospital,False
+252086990,72.37170954,40.28490928,hospital,,ФАП,hospital,False
+252115632,70.82225921666667,40.06228711666667,hospital,hospital,,hospital,False
+264184799,72.77849943333334,40.51937251666667,hospital,hospital,Родильный дом ОМОКБ,hospital,True
+264187754,72.78504616000001,40.5260245,hospital,hospital,"Центр ""СПИД""",hospital,False
+267944020,72.67522315454545,40.3121948,hospital,hospital,ФАП Жатан,hospital,False
+268588882,70.81896802,40.063586779999994,hospital,hospital,жугуштуу оорулар бөлүмү,hospital,False
+273077040,71.57998860000001,41.45759184,hospital,,,hospital,False
+274214507,78.47897746,42.701542440000004,hospital,,ФАП с.Долон,hospital,False
+276434911,73.18113812222222,40.689644522222224,hospital,,,hospital,False
+281251393,78.39099358,42.53314288,hospital,,,hospital,False
+286301221,71.10372975714286,40.259077628571426,hospital,,больница,hospital,False
+286372416,72.62606926,40.21810024,clinic,,Поликлиника,clinic/centre,False
+296050412,74.09132206000001,42.823051005,hospital,,Территориальная больница Московского района,hospital,False
+313055234,73.09164686,41.017566339999995,doctors,,,doctor,False
+316215358,73.4976817125,40.02166259375,hospital,,Сопу-Коргон,hospital,False
+316909408,75.85365107142856,41.4810381,hospital,,,hospital,False
+316946445,75.67377311999999,41.08611198,hospital,,,hospital,False
+317781278,77.42347016,42.702967380000004,hospital,,,hospital,False
+317884638,74.70073205999999,41.219179280000006,hospital,,,hospital,False
+321877929,77.10305568571428,42.6518908,clinic,clinic,,clinic/centre,False
+323690141,77.48760307692308,42.720133892307686,hospital,,ГСВ № 8,hospital,False
+331780732,75.08714594,42.889566939999995,hospital,,,hospital,False
+332100649,75.07168250000001,42.843578666666666,hospital,,Ивановский Фельдшерско-Акушерский пункт,hospital,True
+333988544,74.5670504,42.83168632,clinic,clinic,Асымбекованын клиникасы,clinic/centre,False
+336229309,78.21420422,42.428648120000005,hospital,hospital,Jeti-Oguz Family group practice,hospital,False
+343374842,72.37123951818182,40.29949694545455,clinic,,поликлиника Кок-Жар,clinic/centre,False
+358322980,74.51494790000001,42.85021264,clinic,,ЦСМ 12,clinic/centre,False
+367158355,72.82826607777777,40.48848765555555,hospital,,ОшГУ,hospital,False
+368083552,75.80377768000001,41.16964822,hospital,,Районная больница,hospital,False
+368492095,72.79364023999999,40.52590318,hospital,hospital,"МЦ ""Ош-Кардио"" имени М.Алиева",hospital,False
+375552952,73.04066689999999,40.86755244,hospital,,амбулатория,hospital,False
+375665615,72.82061948333333,40.51093375,clinic,clinic,Поликлиника №3,clinic/centre,False
+376293994,77.72416256,42.24205922,clinic,,,clinic/centre,False
+376293995,77.72436572,42.24201708,clinic,,,clinic/centre,False
+378124507,78.58610476,42.51984632,clinic,,,clinic/centre,False
+378596950,76.58822258000001,42.12606588,clinic,clinic,фАП,clinic/centre,False
+378889021,76.58833238,42.125897980000005,hospital,hospital,,hospital,False
+384959944,76.00588928421053,41.4247602631579,hospital,,Нарынская областная объединенная больница,hospital,False
+393244276,71.72899248,40.169493839999994,clinic,,Водил поликлиника,clinic/centre,False
+393245438,71.73039152999999,40.16896947,hospital,,,hospital,False
+393581899,72.94670604000001,41.862735740000005,clinic,,,clinic/centre,False
+398574299,78.34449316666667,42.46778697777778,clinic,clinic,Медициналык Клиника,clinic/centre,True
+402186820,74.688227025,42.8826413125,hospital,hospital,Чуйская туберкулезная больница,hospital,False
+402600774,76.13448754,41.2502512,hospital,,"Ак-Муз ФТБ, ГСВ",hospital,False
+404365175,73.18030773333334,40.68936722222222,hospital,,Поликлиника,hospital,False
+404375223,76.407356325,42.31650225833334,hospital,,,hospital,False
+405245104,73.17795008,40.68784134,clinic,,стом,clinic/centre,False
+411653534,75.53636084,41.03479032,hospital,hospital,Больница Оморова,hospital,False
+412649128,74.84560758,41.40903636,hospital,,ФАП,hospital,False
+412701222,75.85806956,41.5675492,doctors,,ФАП Кызыл-Жылдыз.,doctor,False
+418918763,72.9644761,40.51215326666667,doctors,,,doctor,False
+419611066,72.84617402,40.47156882,clinic,,МЕТПУНКТ,clinic/centre,False
+419613033,73.43014342000001,40.630527359999995,hospital,,болница,hospital,False
+419613538,71.18435074,41.25561364,hospital,,больница,hospital,False
+419615217,73.38803681666667,40.674049450000005,clinic,,ФАП,clinic/centre,False
+421476595,74.61576152,42.83954052,clinic,clinic,,clinic/centre,False
+422412528,75.96370855333333,41.42710038,hospital,,Центр семейной медицины Нарынского района,hospital,False
+423646881,72.64056274285714,40.26514995714285,hospital,,Центр семейной медицины «Барын»,hospital,False
+424944319,72.24604534999999,42.52232288333334,hospital,,Городская поликлиника,hospital,False
+431029793,72.4794831375,41.0396176125,hospital,hospital,Оорукана,hospital,False
+437744686,76.24555921999999,41.45079366,clinic,clinic,,clinic/centre,False
+442193911,73.58150628,40.63755208,hospital,,Больница,hospital,False
+443361791,73.31842242,40.770446559999996,hospital,,ЛОР,hospital,False
+443361793,73.31622596,40.770063619999995,hospital,,Узгенская территориальная больница,hospital,False
+443361800,73.31863104,40.76993524,hospital,,Кожинный,hospital,False
+443361807,73.31618178,40.7696294,clinic,,,clinic/centre,False
+443361810,73.31627566,40.770722060000004,hospital,,Роддом,hospital,True
+443361818,73.31776582222223,40.77058212222222,hospital,,Трампункт,hospital,False
+443523602,71.7936012,39.488737979999996,hospital,,Д.Молдоболотов атындагы больница,hospital,False
+448325121,72.8067676,40.50348536,hospital,,нур,hospital,False
+448916322,72.77476664444445,40.521284944444446,hospital,hospital,Областной Туберкулезный диспансер,hospital,False
+450931979,73.0541343,41.01941146,doctors,doctor,Үйбүлөлүк дарыгерлер тобу,doctor,False
+452260481,72.79950956666666,40.56083961666666,hospital,,,hospital,False
+452901009,72.77476116,40.52130936,hospital,hospital,Туб диспансер,hospital,False
+457246194,73.95071938,42.84174546,hospital,hospital,,hospital,False
+458561666,78.37802033999999,42.46270784,clinic,clinic,Медициналык Клиниуа,clinic/centre,True
+458799677,72.19197076666667,42.550388483333336,hospital,,,hospital,False
+459384228,71.57653995,42.609552216666664,hospital,,,hospital,False
+483684279,73.31912308333334,40.75858365,hospital,,,hospital,False
+483701891,73.3148731,40.77017594,hospital,,Кардио,hospital,False
+500412079,76.43877918000001,41.51673026,hospital,hospital,ФАП - Медициналык борбор,hospital,False
+518998491,77.55208334285714,42.147614028571425,doctors,,,doctor,False
+528314307,74.08535951111111,42.834608700000004,hospital,,Санэпидемстанция,hospital,False
+534887303,74.59771118333333,42.8719238,,centre,НИИ хирургии сердца и трансплантации органов,clinic/centre,False
+586176982,72.74085661111111,40.60160197777778,doctors,,Сельская Врачебная амбулатория,doctor,False
+621565244,74.64504112,42.812111879999996,clinic,clinic,"""Марина"" женская клиника",clinic/centre,False
+628457956,74.63464454285715,42.85093425714285,clinic,clinic,Лазмед,clinic/centre,False
+632384920,73.00441088,40.95175044,clinic,clinic,Мед лайн,clinic/centre,False
+632728367,74.62809502857144,42.83509302857143,doctors,centre,Медицинский центр доктора Кузьмина,clinic/centre,False
+646879440,71.71718884,40.099199399999996,clinic,,Профилактория,clinic/centre,False
+647742365,71.71735006,40.09941516,clinic,,Профилактория,clinic/centre,False
+652166109,71.73156664000001,40.05253556,clinic,,санаторя,clinic/centre,False
+676208498,75.07789202857143,42.91857834285714,hospital,hospital,,hospital,False
+696619969,73.2544003,39.7239771,doctors,doctor,,doctor,False
+696619970,73.25422378,39.72390546,doctors,doctor,,doctor,False
+696619972,73.25394692,39.72372022,doctors,doctor,,doctor,False
+696619973,73.25421478888889,39.72329614444445,doctors,doctor,,doctor,False
+701738507,73.00771238333333,40.94446665833333,hospital,hospital,Горбольница,hospital,False
+703017505,74.28655874166667,42.85417669166667,hospital,hospital,Сокулук аймактык ооруканасы,hospital,False
+710571733,71.66282616000001,40.18228502,hospital,hospital,Больница,hospital,False
+713588634,74.95442598000001,41.26846716,doctors,,Санепидстанция,doctor,False
+713588635,74.95445432,41.26828236,hospital,hospital,,hospital,False
+725242607,71.63203688461539,40.21256611538461,doctors,,"Филиал Кадамжай ТБ, пункт СМП",doctor,False
+727252488,70.57073768571429,39.97565695714286,hospital,hospital,Маркази саломатӣ Чоркуҳ Поликлиника,hospital,False
+736881493,70.81710972857142,40.061809585714286,hospital,hospital,Здания,hospital,False
+745200903,70.8431968,40.11362314,hospital,hospital,ФАП,hospital,False
+745418563,70.81690257142857,40.06194482857143,hospital,hospital,,hospital,False
+745418564,70.8169939,40.06187876,hospital,hospital,гор полклиника,hospital,False
+747865417,72.18691002,40.292949639999996,hospital,hospital,Профилактический центр,hospital,False
+754861473,74.55889275714286,42.843555357142854,clinic,clinic,Ваш Доктор,clinic/centre,False
+799224769,70.80714215384616,40.046289561538465,hospital,hospital,Түтүк обсерваториясы,hospital,False
+804416532,70.8098442,40.06924258,doctors,doctor,Санэпидемстансия,doctor,False
+804416533,70.81002107142857,40.0690289,hospital,hospital,,hospital,False
+808393015,70.81902956,40.05982076,hospital,hospital,,hospital,False
+825933568,70.90096846,40.125443159999996,doctors,doctor,,doctor,False
+859296235,73.2546591,39.72380768,doctors,doctor,,doctor,False
+859296236,73.2545197,39.72346532,doctors,doctor,,doctor,False
+877385944,74.66175686,42.81059596,clinic,,,clinic/centre,False
+877413338,75.26601306923077,42.19328033846154,hospital,hospital,Больница,hospital,False
+909327511,75.78086052,41.4645014,,doctor,,doctor,False
+988258635,72.1318844857143,40.262282876190476,hospital,hospital,Городская больница,hospital,False
+1024568369,72.9544042,40.92354384,clinic,clinic,ФАП,clinic/centre,False
+1025447874,74.82924965999999,41.97851994,,hospital,фап,hospital,False
+1036624768,71.07981815000001,40.12323235,hospital,hospital,Oilaviy poliklinika,hospital,False
+1036624769,71.13247411666667,39.97458896111111,hospital,hospital,So'x tumani bosh kasalxonasi,hospital,False
+1036624770,71.1762494,39.933172273333334,clinic,,Dimersant Shifo,clinic/centre,False
+1042021019,72.99940121875,40.9151173125,hospital,hospital,Противотуберкулёзная больница,hospital,False
+1064855491,72.80110116,40.5226818,clinic,clinic,Клиника Жамал,clinic/centre,False
+1115183960,71.07659939999999,39.898899240000006,clinic,clinic,ФАП,clinic/centre,False
+1115420297,71.10292014545455,39.899799800000004,hospital,hospital,Больница Таян,hospital,False
+1116608895,71.0979244,40.08535844,clinic,clinic,ФАП,clinic/centre,False
+1158906863,74.60800481999999,42.86910644,clinic,clinic,Поликлиника МВД,clinic/centre,False
+1230103660,74.73605325999999,43.00418442,hospital,hospital,,hospital,False
+1233256355,74.29022492,43.25197816,hospital,hospital,,hospital,False
+1239852598,74.54218227777778,42.86267766666666,hospital,hospital,Железнодорождная больница,hospital,False
+1248833333,75.70472179999999,42.78439922,hospital,,Кеминская районная больница,hospital,False
+1251600264,75.85653628888889,41.514090055555556,hospital,hospital,,hospital,False
+1308759318,76.994582,42.119461066666666,hospital,hospital,Тоң райондук Борбордук оорукана,hospital,False
+1330826803,71.78129678,40.19273502,doctors,doctor,,doctor,False
+1356306551,72.0369023,42.46981622,hospital,hospital,Медпункт,hospital,False
+1362552854,72.77241547999999,40.5030705,hospital,hospital,,hospital,False
+1362801950,74.57243543333334,42.80525573333333,clinic,clinic,Филиал ЦСМ №2,clinic/centre,False
+1367313103,70.874734,40.027141359999995,clinic,clinic,ФАП,clinic/centre,False
+1448557792,69.36762078000001,39.69804426,doctors,doctor,,doctor,False
+1450887664,74.5774356,42.797248460000006,,centre,ЦСМ,clinic/centre,False
+1462674841,73.00982740555555,40.860224466666665,,birthing_centre,ЦОМиД им. Алиймы Ташиевой,health_post/other,True
+1467641968,71.31192426666667,40.169919766666666,hospital,hospital,больница,hospital,False
+1472697439,74.58561105333334,42.820835259999996,hospital,hospital,Военно-медицинская служба ГКНБ,hospital,False
+1552710161,74.611165,42.85822654,clinic,clinic,Medcenter.kg,clinic/centre,False
+1557345977,72.18237214285715,41.20096851428571,hospital,hospital,Больница,hospital,False
+1570312601,74.56666338,42.96870682,doctors,doctor,ФАП,doctor,False
+1572139632,72.47893143333334,41.04052367777778,,birthing_centre,Төрөт үйү,health_post/other,True
+1573682100,74.7263341125,42.8700500125,,birthing_centre,Чуйский областной родильный дом,health_post/other,True
+1580390094,72.88784559999999,39.67851082,hospital,hospital,,hospital,False

@@ -1,0 +1,16 @@
+iso3,indicator,ARR_%,ci_lo,ci_hi,n_years
+KAZ,sh_dyn_nmrt,8.61,7.39,9.81,24
+KAZ,sh_sta_mmrt,6.88,4.76,8.95,24
+KAZ,who_u5mr,7.13,6.24,8.02,24
+KGZ,sh_dyn_nmrt,3.07,2.72,3.41,24
+KGZ,sh_sta_mmrt,2.23,1.55,2.91,24
+KGZ,who_u5mr,5.01,4.66,5.36,24
+TJK,sh_dyn_nmrt,3.81,3.42,4.2,24
+TJK,sh_sta_mmrt,5.16,3.86,6.44,24
+TJK,who_u5mr,4.55,3.46,5.63,24
+TKM,sh_dyn_nmrt,0.88,0.43,1.32,24
+TKM,sh_sta_mmrt,7.18,5.79,8.55,24
+TKM,who_u5mr,1.95,1.15,2.74,24
+UZB,sh_dyn_nmrt,6.1,5.67,6.52,24
+UZB,sh_sta_mmrt,2.02,1.93,2.1,24
+UZB,who_u5mr,7.0,6.55,7.44,24

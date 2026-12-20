@@ -9,7 +9,8 @@ Code and data for the article *Geographic Access to Hospital Care and Maternal a
 | Path | What it is |
 |---|---|
 | `Maternal_Newborn_Accessibility_Kyrgyzstan.ipynb` | Executable notebook. Every table and figure of the article and the Supplementary Materials is produced by its code cells. |
-| `Article_data.zip` | Raw and processed data (`data/raw`, `data/processed`: OSM main roads for the road graph, ETOPO1 terrain for the winter scenario, hospital sites, WorldPop grid, statistics) and the pre-computed audit tables (`results/t1_*.csv`, `results/rev_hospital_cleaning.csv`). The notebook unpacks it automatically on the first run. |
+| `data/`, `results/` | Raw and processed data (OSM main roads for the road graph, terrain for the winter scenario, hospital sites, WorldPop grid, statistics) and the pre-computed audit tables (`results/t1_*.csv`, `results/rev_hospital_cleaning.csv`), unpacked so that every file of Appendix Table A1 can be opened directly. |
+| `Article_data.zip` | Raw and processed data (`data/raw`, `data/processed`: OSM main roads for the road graph, ETOPO1 terrain for the winter scenario, hospital sites, WorldPop grid, statistics) and the pre-computed audit tables (`results/t1_*.csv`, `results/rev_hospital_cleaning.csv`). The same files packed in one archive; the notebook unpacks it only if `data/` is missing. |
 | `code/prepare_hospital_sites.py`, `code/access.py` | Builds the 171 hospital sites from OpenStreetMap objects (removes primary-care and non-inpatient objects, merges points within 500 m, removes 12 sites outside Kyrgyzstan, adds the Kazarman hospital) and refreshes the district access metrics. |
 | `code/osrm_query.js` | How the OSRM validation sample was queried (router.project-osrm.org, 16 December 2026). |
 | `requirements.txt` | Python packages. |

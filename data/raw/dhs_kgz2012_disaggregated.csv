@@ -1,0 +1,86 @@
+survey_year,indicator_id,category,group,value,ci_low,ci_high,n_unweighted
+2012,CM_ECMR_C_NNR,Total,Total,20,14,26,
+2012,CM_ECMR_C_NNR,Residence,Urban,17,5,29,
+2012,CM_ECMR_C_NNR,Residence,Rural,21,14,28,
+2012,CM_ECMR_C_NNR,Wealth quintile,Lowest,22,11,32,
+2012,CM_ECMR_C_NNR,Wealth quintile,Second,16,9,24,
+2012,CM_ECMR_C_NNR,Wealth quintile,Middle,25,15,36,
+2012,CM_ECMR_C_NNR,Wealth quintile,Fourth,18,11,26,
+2012,CM_ECMR_C_NNR,Wealth quintile,Highest,11,1,22,
+2012,CM_ECMR_C_NNR,Region,Bishkek,20,6,34,
+2012,CM_ECMR_C_NNR,Region,Issyk-Kul,16,7,26,
+2012,CM_ECMR_C_NNR,Region,Djalal-Abad,20,7,34,
+2012,CM_ECMR_C_NNR,Region,Naryn,16,7,26,
+2012,CM_ECMR_C_NNR,Region,Batken,25,14,36,
+2012,CM_ECMR_C_NNR,Region,Osh Oblast,18,10,27,
+2012,CM_ECMR_C_NNR,Region,Talas,18,11,24,
+2012,CM_ECMR_C_NNR,Region,Chui,19,7,32,
+2012,CM_ECMR_C_NNR,Region,Osh City,1,0,2,
+2012,RH_ANCP_W_SKP,Total,Total,97.3,,,1805
+2012,RH_ANCP_W_SKP,Residence,Urban,98.7,,,462
+2012,RH_ANCP_W_SKP,Residence,Rural,96.7,,,1343
+2012,RH_ANCP_W_SKP,Wealth quintile,Lowest,95.7,,,376
+2012,RH_ANCP_W_SKP,Wealth quintile,Second,96.6,,,409
+2012,RH_ANCP_W_SKP,Wealth quintile,Middle,98.4,,,414
+2012,RH_ANCP_W_SKP,Wealth quintile,Fourth,96.5,,,354
+2012,RH_ANCP_W_SKP,Wealth quintile,Highest,99.6,,,252
+2012,RH_ANCP_W_SKP,Region,Bishkek,99.5,,,140
+2012,RH_ANCP_W_SKP,Region,Issyk-Kul,98.5,,,186
+2012,RH_ANCP_W_SKP,Region,Djalal-Abad,98.7,,,248
+2012,RH_ANCP_W_SKP,Region,Naryn,100,,,169
+2012,RH_ANCP_W_SKP,Region,Batken,99.6,,,265
+2012,RH_ANCP_W_SKP,Region,Osh Oblast,91.2,,,265
+2012,RH_ANCP_W_SKP,Region,Talas,100,,,248
+2012,RH_ANCP_W_SKP,Region,Chui,97.5,,,163
+2012,RH_ANCP_W_SKP,Region,Osh City,100,,,121
+2012,RH_ANCN_W_N4P,Total,Total,84.5,,,1805
+2012,RH_ANCN_W_N4P,Residence,Urban,93.3,,,462
+2012,RH_ANCN_W_N4P,Residence,Rural,80.7,,,1343
+2012,RH_ANCN_W_N4P,Wealth quintile,Lowest,81.2,,,376
+2012,RH_ANCN_W_N4P,Wealth quintile,Second,82.1,,,409
+2012,RH_ANCN_W_N4P,Wealth quintile,Middle,80.4,,,414
+2012,RH_ANCN_W_N4P,Wealth quintile,Fourth,82.7,,,354
+2012,RH_ANCN_W_N4P,Wealth quintile,Highest,97.9,,,252
+2012,RH_ANCN_W_N4P,Region,Bishkek,96.8,,,140
+2012,RH_ANCN_W_N4P,Region,Issyk-Kul,92.5,,,186
+2012,RH_ANCN_W_N4P,Region,Djalal-Abad,85.3,,,248
+2012,RH_ANCN_W_N4P,Region,Naryn,88.7,,,169
+2012,RH_ANCN_W_N4P,Region,Batken,86.8,,,265
+2012,RH_ANCN_W_N4P,Region,Osh Oblast,66.3,,,265
+2012,RH_ANCN_W_N4P,Region,Talas,75.6,,,248
+2012,RH_ANCN_W_N4P,Region,Chui,90,,,163
+2012,RH_ANCN_W_N4P,Region,Osh City,97.1,,,121
+2012,RH_DELP_C_DHF,Total,Total,99.2,,,1899
+2012,RH_DELP_C_DHF,Residence,Urban,99.7,,,487
+2012,RH_DELP_C_DHF,Residence,Rural,99,,,1412
+2012,RH_DELP_C_DHF,Wealth quintile,Lowest,98.8,,,399
+2012,RH_DELP_C_DHF,Wealth quintile,Second,99.7,,,427
+2012,RH_DELP_C_DHF,Wealth quintile,Middle,98.4,,,438
+2012,RH_DELP_C_DHF,Wealth quintile,Fourth,99.3,,,366
+2012,RH_DELP_C_DHF,Wealth quintile,Highest,100,,,269
+2012,RH_DELP_C_DHF,Region,Bishkek,100,,,157
+2012,RH_DELP_C_DHF,Region,Issyk-Kul,99.6,,,192
+2012,RH_DELP_C_DHF,Region,Djalal-Abad,98.2,,,258
+2012,RH_DELP_C_DHF,Region,Naryn,99.5,,,182
+2012,RH_DELP_C_DHF,Region,Batken,99.6,,,277
+2012,RH_DELP_C_DHF,Region,Osh Oblast,99.6,,,273
+2012,RH_DELP_C_DHF,Region,Talas,99.4,,,266
+2012,RH_DELP_C_DHF,Region,Chui,98.6,,,170
+2012,RH_DELP_C_DHF,Region,Osh City,100,,,124
+2012,RH_DELA_C_SKP,Total,Total,99.4,,,1899
+2012,RH_DELA_C_SKP,Residence,Urban,99.7,,,487
+2012,RH_DELA_C_SKP,Residence,Rural,99.3,,,1412
+2012,RH_DELA_C_SKP,Wealth quintile,Lowest,98.9,,,399
+2012,RH_DELA_C_SKP,Wealth quintile,Second,99.7,,,427
+2012,RH_DELA_C_SKP,Wealth quintile,Middle,99.3,,,438
+2012,RH_DELA_C_SKP,Wealth quintile,Fourth,99.3,,,366
+2012,RH_DELA_C_SKP,Wealth quintile,Highest,100,,,269
+2012,RH_DELA_C_SKP,Region,Bishkek,100,,,157
+2012,RH_DELA_C_SKP,Region,Issyk-Kul,99.6,,,192
+2012,RH_DELA_C_SKP,Region,Djalal-Abad,98.6,,,258
+2012,RH_DELA_C_SKP,Region,Naryn,99.5,,,182
+2012,RH_DELA_C_SKP,Region,Batken,100,,,277
+2012,RH_DELA_C_SKP,Region,Osh Oblast,100,,,273
+2012,RH_DELA_C_SKP,Region,Talas,99.7,,,266
+2012,RH_DELA_C_SKP,Region,Chui,98.6,,,170
+2012,RH_DELA_C_SKP,Region,Osh City,100,,,124

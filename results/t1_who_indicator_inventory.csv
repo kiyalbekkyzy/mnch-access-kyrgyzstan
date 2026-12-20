@@ -1,0 +1,13 @@
+indicator_abbr,indicator_name,n_rows,countries,year_min,year_max,dimension
+AIR_10_ENVCAUSE_ENVCAUSE039,"Air pollution attributable DALYs, ambient (per 100 000 children under 5 years) - Lower respiratory infections",10,5,2019,2019,Sex
+AIR_6_ENVCAUSE_ENVCAUSE039,"Air pollution attributable death rate, ambient (per 100 000 children under 5 years) - Lower respiratory infections",10,5,2019,2019,Sex
+MDG_0000000001,Infant mortality rate (deaths per 1000 live births),486,5,1971,2023,Sex
+MDG_0000000003,Adolescent birth rate (per 1000 women),192,5,2000,2023,Age (2 groups) (10-19)
+MDG_0000000007,Under-five mortality rate (model-based estimates) (deaths per 1000 live births),486,5,1971,2023,Sex
+NCD_BMI_30C,"Obesity prevalence among adults, BMI>=30 (crude) (%)",330,5,1990,2022,Sex
+NCD_BMI_PLUS1C,Overweight prevalence among school-age children and adolescents (crude) (%),660,5,1990,2022,"Age (2 groups) (5-19), Sex"
+NCD_BMI_PLUS1C_SEX_FMLE,Overweight prevalence among school-age children and adolescents (crude) (%) - Female,330,5,1990,2022,Age (2 groups) (5-19)
+NCD_BMI_PLUS1C_SEX_MLE,Overweight prevalence among school-age children and adolescents (crude) (%) - Male,330,5,1990,2022,Age (2 groups) (5-19)
+NCD_PAC_ADO,Insufficient physical activity among school-going adolescents aged 11-17 (crude) (%),10,5,2010,2010,Sex
+NUTOVERWEIGHTPREV,Overweight prevalence among children aged <5 years (model-based estimates) (%),250,5,2000,2024,Sex
+NUTSTUNTINGPREV,Stunting prevalence among children aged <5 years (model-based estimates) (%),250,5,2000,2024,Sex

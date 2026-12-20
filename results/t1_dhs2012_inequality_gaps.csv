@@ -1,0 +1,6 @@
+indicator,national,region_min,region_min_name,region_max,region_max_name,region_range_pp,urban_minus_rural_pp,richest_minus_poorest_pp
+Neonatal mortality (per 1000),20.0,1.0,Osh City,25.0,Batken,24.0,-4.0,-11.0
+ANC 4+ visits (%),84.5,66.3,Osh Oblast,97.1,Osh City,30.8,12.6,16.7
+ANC by skilled provider (%),97.3,91.2,Osh Oblast,100.0,Naryn,8.8,2.0,3.9
+Skilled birth attendance (%),99.4,98.6,Djalal-Abad,100.0,Bishkek,1.4,0.4,1.1
+Institutional delivery (%),99.2,98.2,Djalal-Abad,100.0,Bishkek,1.8,0.7,1.2
