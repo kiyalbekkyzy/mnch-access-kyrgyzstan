@@ -640,19 +640,19 @@ Kyrgyzstan & 150,225 & 22.4 & 6.3 \\
 3 & Greedy add & 20.0 & 46.4 & 61.9 & 79.1 & 95.5 & 99.8 & 0.44 & 248 & 0.0 & heuristic \\
 3 & p-median & 20.0 & 46.4 & 61.9 & 79.1 & 95.5 & 99.8 & 0.44 & 248 & 1.0 & optimal \\
 3 & MCLP 60 min & 20.8 & 45.4 & 58.4 & 75.8 & 96.7 & 99.8 & 0.42 & 252 & 0.0 & optimal \\
-3 & Equity-CVaR & 20.8 & 45.3 & 57.8 & 75.8 & 96.7 & 99.8 & 0.42 & 252 & 35.8 & optimal \\
+3 & Equity-CVaR & 20.8 & 45.3 & 57.8 & 75.8 & 96.7 & 99.8 & 0.42 & 252 & 39.4 & optimal \\
 \midrule
 5 & Random (mean of 30) & 21.8 & 48.4 & 66.2 & 74.9 & 94.4 & 99.7 & 0.45 & 386 & 0.0 & -- \\
 5 & Greedy add & 19.0 & 44.1 & 58.9 & 80.9 & 96.4 & 99.8 & 0.44 & 248 & 0.0 & heuristic \\
-5 & p-median & 19.0 & 44.1 & 58.9 & 80.9 & 96.4 & 99.8 & 0.44 & 248 & 0.9 & optimal \\
+5 & p-median & 19.0 & 44.1 & 58.9 & 80.9 & 96.4 & 99.8 & 0.44 & 248 & 1.0 & optimal \\
 5 & MCLP 60 min & 20.3 & 44.6 & 56.2 & 76.4 & 97.6 & 99.8 & 0.42 & 252 & 0.1 & optimal \\
-5 & Equity-CVaR & 19.3 & 42.3 & 56.0 & 79.7 & 97.4 & 99.8 & 0.42 & 248 & 132.2 & optimal \\
+5 & Equity-CVaR & 19.3 & 42.3 & 56.0 & 79.7 & 97.4 & 99.8 & 0.42 & 248 & 150.9 & optimal \\
 \midrule
 10 & Random (mean of 30) & 21.2 & 47.2 & 64.4 & 76.2 & 94.9 & 99.8 & 0.44 & 336 & 0.0 & -- \\
 10 & Greedy add & 17.2 & 37.3 & 52.5 & 85.5 & 97.9 & 99.9 & 0.42 & 194 & 0.0 & heuristic \\
-10 & p-median & 17.2 & 37.3 & 52.5 & 85.5 & 97.9 & 99.9 & 0.42 & 194 & 0.8 & optimal \\
+10 & p-median & 17.2 & 37.3 & 52.5 & 85.5 & 97.9 & 99.9 & 0.42 & 194 & 1.0 & optimal \\
 10 & MCLP 60 min & 19.3 & 41.5 & 52.9 & 79.6 & 98.5 & 99.8 & 0.41 & 252 & 0.1 & optimal \\
-10 & Equity-CVaR & 17.7 & 36.2 & 50.9 & 84.0 & 98.0 & 99.9 & 0.41 & 195 & 300.1 & feasible, gap 1.49\% \\
+10 & Equity-CVaR & 17.7 & 36.2 & 50.9 & 84.0 & 98.0 & 99.9 & 0.41 & 195 & 300.1 & feasible, gap 1.56\% \\
 \bottomrule
 \end{tabular}
 \end{adjustwidth}
@@ -666,14 +666,14 @@ Kyrgyzstan & 150,225 & 22.4 & 6.3 \\
 \caption{Mean travel time, CVaR$_{90}$ and 60-minute coverage by method and number of added units; dotted line: existing network. The axis of the right panel is cut and starts at 92\%.\label{fig:methods}}
 \end{figure}
 
-\textbf{Location models.} Five randomly placed sites change little (mean 21.8 minutes, CVaR$_{90}$ 66.2; Table~\ref{tab:methods}, Figure~\ref{fig:methods}). Five p-median sites, which greedy addition also finds, lower the mean to 19.0 minutes and CVaR$_{90}$ to 58.9 minutes. MCLP-60 reaches a lower tail (56.2 minutes) at a cost of 1.3 minutes of mean time and 4.5 points of 30-minute coverage. Equity-CVaR reaches the same tail as MCLP-60 (56.0 minutes) while keeping the mean close to p-median (19.3 minutes) and 30-minute coverage at 79.7\%. At $p = 3$ Equity-CVaR and MCLP-60 give almost the same result (CVaR$_{90}$ 57.8 and 58.4 minutes, means 20.8 and 20.8). At $p = 10$ Equity-CVaR gives the lowest tail (50.9 minutes, against 52.5 for p-median and 52.9 for MCLP-60) with a mean only 0.5 minutes above p-median, while MCLP-60 is 2.1 minutes worse on the mean. About 250 births stay more than two hours from any facility under every method, because no candidate site is closer to them. p-median and MCLP solve to optimality within about one second. Equity-CVaR solves to optimality in 36 and 132 seconds for $p = 3$ and $p = 5$; for $p = 10$ it stops at the 300-second limit with a feasible solution and a relative gap of 1.49\%. Solver times vary between runs; Tables~\ref{tab:methods} and \ref{tab:ablation} report the same run. The five Equity-CVaR sites lie in Nookat (Osh oblast), Kadamjay and Leilek (Batken), and Toktogul (Jalal-Abad), and on the north shore of Lake Issyk-Kul (Issyk Kul district); the Nookat site serves the most births (about 5,700 a year). Two of them follow from the proxy: the Nookat site replaces a proxy that sits in Kyzyl-Kiya, and the Issyk-Kul site one that sits in Balykchy. Re-optimised on the MHIF-located providers, Equity-CVaR keeps one of the five sites (Kulundu in Leilek) and again places one in Nookat district; the other three move to Nooken, Suzak and Aksy in Jalal-Abad, and CVaR$_{90}$ falls to 53.0 minutes (Table S20). Batken, Nookat and the districts around Jalal-Abad are therefore the stable priorities, while the exact sites depend on where the district facilities really are. With Natural Earth roads the model also selects a site at Sokuluk near Bishkek, an artefact of the missing local roads there; with OSM roads that site is not selected.
+\textbf{Location models.} Five randomly placed sites change little (mean 21.8 minutes, CVaR$_{90}$ 66.2; Table~\ref{tab:methods}, Figure~\ref{fig:methods}). Five p-median sites, which greedy addition also finds, lower the mean to 19.0 minutes and CVaR$_{90}$ to 58.9 minutes. MCLP-60 reaches a lower tail (56.2 minutes) at a cost of 1.3 minutes of mean time and 4.5 points of 30-minute coverage. Equity-CVaR reaches the same tail as MCLP-60 (56.0 minutes) while keeping the mean close to p-median (19.3 minutes) and 30-minute coverage at 79.7\%. At $p = 3$ Equity-CVaR and MCLP-60 give almost the same result (CVaR$_{90}$ 57.8 and 58.4 minutes, means 20.8 and 20.8). At $p = 10$ Equity-CVaR gives the lowest tail (50.9 minutes, against 52.5 for p-median and 52.9 for MCLP-60) with a mean only 0.5 minutes above p-median, while MCLP-60 is 2.1 minutes worse on the mean. About 250 births stay more than two hours from any facility under every method, because no candidate site is closer to them. p-median and MCLP solve to optimality within about one second. Equity-CVaR solves to optimality in 39 and 151 seconds for $p = 3$ and $p = 5$; for $p = 10$ it stops at the 300-second limit with a feasible solution and a relative gap of 1.56\%. Solver times vary between runs; Tables~\ref{tab:methods} and \ref{tab:ablation} report the same run. The five Equity-CVaR sites lie in Nookat (Osh oblast), Kadamjay and Leilek (Batken), and Toktogul (Jalal-Abad), and on the north shore of Lake Issyk-Kul (Issyk Kul district); the Nookat site serves the most births (about 5,700 a year). Two of them follow from the proxy: the Nookat site replaces a proxy that sits in Kyzyl-Kiya, and the Issyk-Kul site one that sits in Balykchy. Re-optimised on the MHIF-located providers, Equity-CVaR keeps one of the five sites (Kulundu in Leilek) and again places one in Nookat district; the other three move to Nooken, Suzak and Aksy in Jalal-Abad, and CVaR$_{90}$ falls to 53.0 minutes (Table S20). Batken, Nookat and the districts around Jalal-Abad are therefore the stable priorities, while the exact sites depend on where the district facilities really are. With Natural Earth roads the model also selects a site at Sokuluk near Bishkek, an artefact of the missing local roads there; with OSM roads that site is not selected.
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering
 \includegraphics[width=\linewidth]{figures/fig09.jpg}
 \end{adjustwidth}
-\caption{Travel time before and after adding five sites selected by the Equity-CVaR model (stars).\label{fig:beforeafter}}
+\caption{Travel time before and after adding five sites selected by the Equity-CVaR model (stars). \textbf{The sites are indicative only.} With MHIF-located providers the model keeps one of them (Table S20), and with road-spread demand none (Table~\ref{tab:demand}); Batken, Nookat and the districts around Jalal-Abad are the stable priorities.\label{fig:beforeafter}}
 \end{figure}
 
 \begin{table}[H]
@@ -686,20 +686,20 @@ Kyrgyzstan & 150,225 & 22.4 & 6.3 \\
 \toprule
 \textbf{Variant} & \textbf{Mean} & \textbf{P90} & \textbf{CVaR$_{90}$} & \textbf{$\le$60 min, \%} & \textbf{Births > 120 min} & \textbf{Runtime, s} \\
 \midrule
-Full model ($\lambda$ = 0.5, $\alpha$ = 0.9, network, birth weights) & 19.3 & 42.3 & 56.0 & 97.4 & 248 & 132.2 \\
-Without CVaR term ($\lambda$ = 0, p-median) & 19.0 & 44.1 & 58.9 & 96.4 & 248 & 1.1 \\
-Without mean term ($\lambda$ = 1, pure CVaR) & 20.1 & 44.0 & 55.8 & 97.6 & 252 & 300.2 \\
-Straight line × circuity instead of network & 19.4 & 42.5 & 56.0 & 97.4 & 248 & 122.8 \\
-Uniform weights instead of births & 21.6 & 48.0 & 63.5 & 94.7 & 167 & 30.0 \\
-$\alpha$ = 0.8 & 19.3 & 42.5 & 56.1 & 97.4 & 248 & 51.8 \\
-$\alpha$ = 0.95 & 19.3 & 42.3 & 56.0 & 97.4 & 248 & 266.5 \\
+Full model ($\lambda$ = 0.5, $\alpha$ = 0.9, network, birth weights) & 19.3 & 42.3 & 56.0 & 97.4 & 248 & 150.9 \\
+Without CVaR term ($\lambda$ = 0, p-median) & 19.0 & 44.1 & 58.9 & 96.4 & 248 & 1.0 \\
+Without mean term ($\lambda$ = 1, pure CVaR) & 20.0 & 44.0 & 55.9 & 97.6 & 252 & 300.1 \\
+Straight line × circuity instead of network & 19.4 & 42.5 & 56.0 & 97.4 & 248 & 139.1 \\
+Uniform weights instead of births & 21.6 & 48.0 & 63.5 & 94.7 & 167 & 36.0 \\
+$\alpha$ = 0.8 & 19.3 & 42.5 & 56.1 & 97.4 & 248 & 57.7 \\
+$\alpha$ = 0.95 & 19.3 & 42.5 & 56.1 & 97.4 & 248 & 300.1 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize All variants solved to proven optimality except pure CVaR ($\lambda$ = 1) (feasible, gap 1.40\%), which stopped at the 300-second limit. All variants are evaluated with network travel times and birth weights.}
+\par\smallskip\parbox{\linewidth}{\scriptsize All variants solved to proven optimality except pure CVaR ($\lambda$ = 1) (feasible, gap 1.59\%); $\alpha$ = 0.95 (feasible, gap 0.39\%), which stopped at the 300-second limit. All variants are evaluated with network travel times and birth weights.}
 \end{adjustwidth}
 \end{table}
 
-Without the CVaR term the model returns the p-median solution (CVaR$_{90}$ 58.9; Table~\ref{tab:ablation}). Uniform weights for demand blocks give the worst tail (63.5 minutes). With the OSM network, straight-line distance times circuity selects sites of almost the same quality (CVaR$_{90}$ 56.0), so the network matters for evaluating access but little for this choice of sites. $\lambda = 1$, $\alpha = 0.8$ and $\alpha = 0.95$ give nearly the same tail as the full model (55.8–56.1 minutes); the pure CVaR model ($\lambda = 1$) stopped at the time limit with a gap of 1.4\% and a mean 0.8 minutes higher. The result depends on birth weights more than on the exact $\lambda$ or $\alpha$.
+Without the CVaR term the model returns the p-median solution (CVaR$_{90}$ 58.9; Table~\ref{tab:ablation}). Uniform weights for demand blocks give the worst tail (63.5 minutes). With the OSM network, straight-line distance times circuity selects sites of almost the same quality (CVaR$_{90}$ 56.0), so the network matters for evaluating access but little for this choice of sites. $\lambda = 1$, $\alpha = 0.8$ and $\alpha = 0.95$ give nearly the same tail as the full model (55.9–56.1 minutes); the pure CVaR model ($\lambda = 1$) stopped at the time limit with a gap of 1.6\% and a mean 0.7 minutes higher, and the run with $\alpha = 0.95$ stopped there with a gap of 0.4\%. The result depends on birth weights more than on the exact $\lambda$ or $\alpha$.
 
 Under 30 Monte-Carlo draws of travel speed, CVaR$_{90}$ of the existing network ranges from 66.6 to 71.8 minutes (5th–95th percentile; Figure S21). Equity-CVaR has a lower tail than p-median and greedy in all 30 draws (by 2.5–3.6 minutes, mean 2.9). Against MCLP-60 it has a lower tail in 25 of 30 draws, by $-0.2$ to 1.2 minutes, and a lower mean time in all 30.
 
@@ -737,7 +737,7 @@ Quality of care (H3) was not measured here and therefore cannot carry a conclusi
 
 Methodologically, three results matter for similar studies. First, the road layer decides the quality of the travel-time model: with Natural Earth major roads the calibrated error is 11 minutes, an artefact site appears near Bishkek and a large border effect appears in Batken, none of which occur with OpenStreetMap roads (error 5 minutes). Second, the facility layer decides the access result: counting the foreign hospitals in the OSM extract creates the strongest correlation, and a check against the MHIF list shows that the proxy puts 13 of 41 district facilities in another settlement, which lengthens the tail of the travel-time distribution. Third, the demand layer changes both the access figures and the selected sites. Checks of this kind should precede any facility recommendation.
 
-\textbf{When is the equity objective worth its runtime?} MCLP-60 solves in a fraction of a second, Equity-CVaR in 36–132 seconds, or up to the time limit for $p = 10$. In summer at $p = 5$ the two give almost the same tail (56.2 and 56.0 minutes), and the choice between them matters little for the worst-off births; Equity-CVaR is better on the mean (19.3 against 20.3 minutes) and 30-minute coverage because its mean term keeps sites near more births. The CVaR objective gains where the tail lies beyond the coverage threshold. At $p = 10$ it gives the lowest tail with almost the p-median mean, and in winter, when many births are far beyond 60 minutes, MCLP-60 re-optimised for winter leaves 3,642 births beyond two hours against 1,359 for Equity-CVaR. Across the 30 speed draws Equity-CVaR always has a lower tail than p-median and has a lower tail than MCLP-60 in 25 of 30 draws, though by at most 1.2 minutes. A planner who works with summer travel times and a 60-minute target can use MCLP; one who must protect the longest journeys across seasons or under uncertain speeds gains from the CVaR objective, and the extra minutes of computing are negligible for a decision of this kind.
+\textbf{When is the equity objective worth its runtime?} MCLP-60 solves in a fraction of a second, Equity-CVaR in 39–151 seconds, or up to the time limit for $p = 10$. In summer at $p = 5$ the two give almost the same tail (56.2 and 56.0 minutes), and the choice between them matters little for the worst-off births; Equity-CVaR is better on the mean (19.3 against 20.3 minutes) and 30-minute coverage because its mean term keeps sites near more births. The CVaR objective gains where the tail lies beyond the coverage threshold. At $p = 10$ it gives the lowest tail with almost the p-median mean, and in winter, when many births are far beyond 60 minutes, MCLP-60 re-optimised for winter leaves 3,642 births beyond two hours against 1,359 for Equity-CVaR. Across the 30 speed draws Equity-CVaR always has a lower tail than p-median and has a lower tail than MCLP-60 in 25 of 30 draws, though by at most 1.2 minutes. A planner who works with summer travel times and a 60-minute target can use MCLP; one who must protect the longest journeys across seasons or under uncertain speeds gains from the CVaR objective, and the extra minutes of computing are negligible for a decision of this kind.
 
 \textbf{Policy implication.} The access analysis supports targeted measures rather than more units everywhere: a small number of capable units, or upgrades of existing district facilities, in the remote districts of Batken, Jalal-Abad, Issyk-Kul and the mountain belt, together with maternity waiting homes before winter, obstetric transport and staff retention, chosen with an objective that protects the longest journeys. A mother–newborn registry by place of residence, as recommended by the Countdown study \cite{kamali2021}, would allow outcomes to be counted where women live and would make a direct test possible.
 
@@ -749,7 +749,7 @@ Methodologically, three results matter for similar studies. First, the road laye
 \item \textbf{Registration.} stat.kg registers deaths by place of occurrence and births showed a registration break in 2023. Merging cities with their oblasts reduces, but does not remove, referral bias. The registered national MMR (24.9 per 100,000; 15.7–33.3 by year) is far below the modelled estimate of 42, so maternal deaths are probably under-registered; if under-registration differs between oblasts, it could bias the oblast ranking in either direction. Modelled demand counts births by mother's residence, whereas registered births count place of occurrence, and the two differ (Naryn 4,734 modelled births in 2022 against about 6,000 registered a year in 2021–2024; Chui with Bishkek 47,336 against about 40,800).
 \item \textbf{Facilities.} OpenStreetMap records location, not capability; cleaning by name and merging within 500 m cannot confirm that a site provides delivery care, and the 32 maternity tags are a lower bound. The district-hospital proxy assumes one territorial hospital per district at its largest settlement; the MHIF list places 13 of 41 district providers in another settlement, and with the MHIF locations the tail of the travel-time distribution is shorter (CVaR$_{90}$ 61.3 against 68.4 minutes). The MHIF list does not say which providers run a maternity department, so neither the proxy nor the MHIF locations are a list of delivery units.
 \item \textbf{Travel time.} The network uses OpenStreetMap main roads with link edges for unmapped local roads, calibrated against OSRM (test error 5 minutes); OSRM itself assumes free-flow driving, and access to a vehicle is not modelled. Roads outside the border change Batken's mean by less than one minute. The winter scenario uses a 10 arc-minute terrain grid that under-states pass heights and assumed speed reductions, not observed closures, so it shows the direction and rough size of the winter effect. The location results show method and direction, not a facility plan.
-\item \textbf{Optimisation.} One Equity-CVaR model ($p = 10$) stopped at the 300-second limit with a relative gap of 1.49\%; all other location models are proven optimal. The CVaR linearisation is a known technique.
+\item \textbf{Optimisation.} One Equity-CVaR model ($p = 10$) stopped at the 300-second limit with a relative gap of 1.56\%; all other location models are proven optimal. The CVaR linearisation is a known technique.
 \item \textbf{Survey age.} The most recent machine-readable sub-national survey is the 2012 DHS.
 \end{itemize}
 
